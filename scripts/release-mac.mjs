@@ -89,7 +89,7 @@ function printHelp() {
   npm run release:mac -- --dry-run           仅执行环境、证书与公证凭证检查，不实际构建
 
 选项:
-  -v, --version <X.Y.Z>   指定发布版本号（同步更新 package.json / tauri.conf.json / Cargo.toml / README.MD）
+  -v, --version <X.Y.Z>   指定发布版本号（同步更新 package.json / tauri.conf.json / Cargo.toml / README.md / README.zh-CN.md）
   -a, --arch <type>       目标架构: all | arm64 | x64（默认: all）
   --pull                  构建前执行 git pull
   --skip-checks           跳过前置 npm run typecheck 检查
