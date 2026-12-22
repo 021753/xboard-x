@@ -11,7 +11,8 @@ export function syncVersion(root, version, dry = false) {
     ['src-tauri/tauri.conf.json', rootVersion],
     ['src-tauri/Cargo.toml', /(^\[package\]\s*name = "x-board"\s*version = ")[^"]+"/m],
     ['src-tauri/Cargo.lock', /(^\[\[package\]\]\s*name = "x-board"\s*version = ")[^"]+"/m],
-    ['README.MD', /^(Current version: `)[^`]+`/m],
+    ['README.md', /^(Current version: `)[^`]+`/m],
+    ['README.zh-CN.md', /^(当前版本：`)[^`]+`/m],
   ]
   for (const [file, ...patterns] of files) {
     const path = join(root, file)

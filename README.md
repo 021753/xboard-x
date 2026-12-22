@@ -2,17 +2,21 @@
 
 **A desktop workspace for database development, server operations, and API testing on Windows and macOS.**
 
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE) [![License: MIT + NO CLAUDE](https://img.shields.io/badge/NO%20CLAUDE-excluded-red.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](https://xboard.com.cn/changelog) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://xboard.com.cn/#download) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
+
+**English** | [简体中文](./README.zh-CN.md)
+
 Current version: `2.3.2`
 
-[官网](https://xboard.com.cn/) · [项目预览](#项目预览) · [Download Xboard](https://xboard.com.cn/#download) · [User guide](https://xboard.com.cn/docs) · [Release history](https://xboard.com.cn/changelog) · [Build from source](#build-from-source)
+[Website](https://xboard.com.cn/) · [Preview](#preview) · [Download Xboard](https://xboard.com.cn/#download) · [User guide](https://xboard.com.cn/docs) · [Release history](https://xboard.com.cn/changelog) · [Build from source](#build-from-source) · [License](#license)
 
-### 特别赞助商
+### Featured sponsors
 
-| [![火星云服务器](./docs/images/sponsors/mars-cloud-preview.jpg)](https://mars-cloud.cn/)<br>[火星云服务器](https://mars-cloud.cn/) | [![码到成功](./docs/images/sponsors/sms-preview.jpg)](https://sms.mars-coder.cn/)<br>[码到成功](https://sms.mars-coder.cn/) | [![AI 小铺](./docs/images/sponsors/ai-shop-preview.jpg)](https://aishopx.cn)<br>[AI 小铺](https://aishopx.cn) |
+| [![Mars Cloud](./docs/images/sponsors/mars-cloud-preview.jpg)](https://mars-cloud.cn/)<br>[Mars Cloud](https://mars-cloud.cn/) | [![MaDao Chenggong](./docs/images/sponsors/sms-preview.jpg)](https://sms.mars-coder.cn/)<br>[MaDao Chenggong](https://sms.mars-coder.cn/) | [![AI Shop](./docs/images/sponsors/ai-shop-preview.jpg)](https://aishopx.cn)<br>[AI Shop](https://aishopx.cn) |
 | :---: | :---: | :---: |
-| 云服务器与应用部署 | 手机验证码与邮箱服务 | Codex、GPT、Cursor 等 AI 工具 |
+| Cloud servers and application deployment | SMS and email verification services | AI tools such as Codex, GPT, and Cursor |
 
-感谢以上赞助商及[其他合作伙伴](#合作伙伴与友情链接)对 Xboard 的支持。
+We thank these sponsors and our [other partners](#partners-and-links) for supporting Xboard.
 
 ---
 
@@ -20,26 +24,26 @@ Xboard keeps your database connections, remote terminals, and HTTP requests in o
 
 Connection profiles live on your device by default. You can work locally without running the web service. Account sync and AI assistance are optional.
 
-## 项目预览
+## Preview
 
-点击截图查看原图。
+Click a screenshot to view the full image.
 
-| 本地软件服务 | 数据库工作台 |
+| Local services | Database workspace |
 | :--- | :--- |
-| [![软件服务列表，MySQL 正在 3306 端口运行](./docs/images/previews/service-catalog.png)](./xboard-web/src/assets/desktop/service-catalog.png) | [![MySQL 数据库树和 biz_order 订单表的字段与数据](./docs/images/previews/mysql-orders.png)](./xboard-web/src/assets/desktop/mysql-orders.png) |
-| **搭建开发环境。** 按分类选择 Nginx、MySQL、Redis 等软件和版本。服务启动后，可以直接在卡片上查看端口、打开配置和日志。 | **查看订单数据。** 从左侧展开 MySQL 数据库，打开 `biz_order` 表。按订单状态筛选记录，再按金额排序或导出结果。 |
+| [![Service catalog with MySQL running on port 3306](./docs/images/previews/service-catalog.png)](./xboard-web/src/assets/desktop/service-catalog.png) | [![MySQL database tree and the biz_order table with columns and rows](./docs/images/previews/mysql-orders.png)](./xboard-web/src/assets/desktop/mysql-orders.png) |
+| **Set up a development environment.** Choose services and versions such as Nginx, MySQL, and Redis by category. Once a service is running, inspect its port and open its configuration or logs from the card. | **Inspect order data.** Expand MySQL in the left sidebar and open the `biz_order` table. Filter records by order status, then sort or export the results by amount. |
 
-| API 请求调试 | 远程终端 |
+| API testing | Remote terminal |
 | :--- | :--- |
-| [![API 工作区左侧编辑请求参数，右侧查看响应](./docs/images/previews/http-client.png)](./xboard-web/src/assets/desktop/http-client.png) | [![SSH 终端中的 Ubuntu 系统负载、磁盘和内存用量](./docs/images/previews/ssh-session.png)](./xboard-web/src/assets/desktop/ssh-session.png) |
-| **复现接口问题。** 粘贴 cURL 或输入请求地址，在左侧调整参数、请求头和请求体，发送后在右侧查看响应。 | **查看服务器状态。** 通过 SSH 登录 Ubuntu，查看系统负载、磁盘和内存用量。需要检查配置时，可以切换到同一台主机的文件视图。 |
+| [![API workspace with request parameters on the left and the response on the right](./docs/images/previews/http-client.png)](./xboard-web/src/assets/desktop/http-client.png) | [![Ubuntu system load, disk, and memory usage in an SSH terminal](./docs/images/previews/ssh-session.png)](./xboard-web/src/assets/desktop/ssh-session.png) |
+| **Reproduce an API issue.** Paste a cURL command or enter a request URL, adjust parameters, headers, and the request body on the left, then inspect the response on the right. | **Check server status.** Sign in to Ubuntu over SSH to review system load, disk, and memory usage. Switch to the file view for the same host when you need to inspect configuration. |
 
-| Xboard 智能助手 | 工具箱 |
+| Xboard AI assistant | Toolbox |
 | :--- | :--- |
-| [![选中数据库连接后，智能助手提供编写 SQL、优化查询和排查报错的入口](./docs/images/previews/ai-workspace.png)](./xboard-web/src/assets/desktop/ai-workspace.png) | [![工具箱中的 AI 工具分类、搜索框和收藏入口](./docs/images/previews/tool-catalog.png)](./xboard-web/src/assets/desktop/tool-catalog.png) |
-| **围绕当前数据库提问。** 选中连接后，输入 `@` 添加相关表，让助手编写 SQL、分析执行计划或排查报错。 | **找到常用工具。** 按写作、图像、编程等分类浏览 AI 工具，也可以按名称或用途搜索，把常用项加入收藏。 |
+| [![AI assistant offering entry points to write SQL, optimize queries, and troubleshoot errors after a connection is selected](./docs/images/previews/ai-workspace.png)](./xboard-web/src/assets/desktop/ai-workspace.png) | [![AI tool categories, search box, and favorites in the toolbox](./docs/images/previews/tool-catalog.png)](./xboard-web/src/assets/desktop/tool-catalog.png) |
+| **Ask questions about the current database.** Select a connection, use `@` to add relevant tables, and ask the assistant to write SQL, analyze an execution plan, or troubleshoot an error. | **Find the tools you use.** Browse AI tools by category such as writing, images, and programming, or search by name or purpose and add frequently used items to favorites. |
 
-## What you can do
+## Capabilities
 
 | Workspace | Common tasks |
 | --- | --- |
@@ -190,7 +194,7 @@ node build.mjs 2.4.0 --dry-run
 node build.mjs 2.4.0
 ```
 
-The example uses `2.4.0` as a prospective release. A real build synchronizes the version across the npm and Cargo manifests, both lockfiles, Tauri configuration, and this README. If compilation fails afterward, the updated versions remain in place for a retry.
+The example uses `2.4.0` as a prospective release. A real build synchronizes the version across the npm and Cargo manifests, both lockfiles, Tauri configuration, and the README files (English and Chinese). If compilation fails afterward, the updated versions remain in place for a retry.
 
 | Platform | Artifact directory |
 | --- | --- |
@@ -248,20 +252,28 @@ See the [changelog](https://xboard.com.cn/changelog) for recent releases and [pr
 
 </details>
 
-## 合作伙伴与友情链接
+## Partners and links
 
-| 图片 | 项目 | 服务与资源 |
+| Image | Project | Services and resources |
 | :---: | --- | --- |
-| [![Mars 专属 AI 小店](./docs/images/sponsors/mars-ai-preview.jpg)](https://wzyp.cn/shop/mars666) | [Mars 专属 AI 小店](https://wzyp.cn/shop/mars666) | Codex、GPT 和 Cursor 购买入口 |
-| [![火星知识星球](./docs/images/sponsors/planet-preview.jpg)](https://planet.mars-coder.cn/) | [火星知识星球](https://planet.mars-coder.cn/) | 会员技术分享与 AI 资源 |
-| [![淘淘小铺](./docs/images/sponsors/taotao-preview.jpg)](https://taotaoshop.cn/) | [淘淘小铺](https://taotaoshop.cn/) | AI 服务与数字商品交易 |
-| [![PGHub 技术论坛](./docs/images/sponsors/pghub-preview.jpg)](https://pghub.cc) | [PGHub 技术论坛](https://pghub.cc) | 开发者技术交流社区 |
-| [![xtunnel](./docs/images/sponsors/xtunnel-preview.jpg)](https://xtunnel.pghub.site/) | [xtunnel](https://xtunnel.pghub.site/) | 内网穿透与本地服务访问 |
-| [![闲鱼超级管家](./docs/images/sponsors/goofish-preview.jpg)](https://goofish.plus/) | [闲鱼超级管家](https://goofish.plus/) | 闲鱼店铺自动发货与 AI 回复 |
-| [![星云图免费图床](./docs/images/sponsors/starimg-preview.jpg)](https://www.starimg.vip/) | [星云图免费图床](https://www.starimg.vip/) | 批量上传图片、生成外链与 CDN 加速 |
-| [![MarsAdmin](./docs/images/sponsors/marsadmin-preview.jpg)](https://marsadmin.cn/) | [MarsAdmin](https://marsadmin.cn/) | 企业级后台管理框架 · [使用文档](https://marsadmin.cn/docs) |
-| [![爬虫工具库](./docs/images/spider-tools.svg)](https://spidertools.cn/#/curl2Request) | [爬虫工具库](https://spidertools.cn/#/curl2Request) | cURL 请求转换与数据采集工具 |
+| [![Mars AI shop](./docs/images/sponsors/mars-ai-preview.jpg)](https://wzyp.cn/shop/mars666) | [Mars AI shop](https://wzyp.cn/shop/mars666) | Purchase channels for Codex, GPT, and Cursor |
+| [![Mars Knowledge Planet](./docs/images/sponsors/planet-preview.jpg)](https://planet.mars-coder.cn/) | [Mars Knowledge Planet](https://planet.mars-coder.cn/) | Member technical sharing and AI resources |
+| [![Taotao Shop](./docs/images/sponsors/taotao-preview.jpg)](https://taotaoshop.cn/) | [Taotao Shop](https://taotaoshop.cn/) | AI services and digital goods |
+| [![PGHub Forum](./docs/images/sponsors/pghub-preview.jpg)](https://pghub.cc) | [PGHub Forum](https://pghub.cc) | Developer community |
+| [![xtunnel](./docs/images/sponsors/xtunnel-preview.jpg)](https://xtunnel.pghub.site/) | [xtunnel](https://xtunnel.pghub.site/) | Intranet penetration and local service access |
+| [![Goofish Butler](./docs/images/sponsors/goofish-preview.jpg)](https://goofish.plus/) | [Goofish Butler](https://goofish.plus/) | Automatic delivery and AI replies for Goofish shops |
+| [![Starimg](./docs/images/sponsors/starimg-preview.jpg)](https://www.starimg.vip/) | [Starimg](https://www.starimg.vip/) | Batch image upload, external links, and CDN acceleration |
+| [![MarsAdmin](./docs/images/sponsors/marsadmin-preview.jpg)](https://marsadmin.cn/) | [MarsAdmin](https://marsadmin.cn/) | Enterprise admin framework · [Documentation](https://marsadmin.cn/docs) |
+| [![Spider Tools](./docs/images/spider-tools.svg)](https://spidertools.cn/#/curl2Request) | [Spider Tools](https://spidertools.cn/#/curl2Request) | cURL request conversion and data collection tools |
 
 ## License
 
-Private project. All rights reserved.
+Xboard is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)**.
+
+- SPDX identifier: `LicenseRef-MITNC-1.0`
+- Full license text: [LICENSE](LICENSE)
+- Copyright: © 2026 The Shop
+
+The license grants MIT-style rights to use, copy, modify, merge, publish, distribute, sublicense, and sell the Work to everyone except **Excluded Parties** (Anthropic, PBC and its affiliates). Section 2 defines Excluded Parties, reserves all rights against them, and includes an express opt-out from text and data mining. Any license or sublicense granted to an Excluded Party is void. The Work is provided "AS IS" without warranties of any kind.
+
+MITNC-1.0 is not the standard MIT License; the full text in [LICENSE](LICENSE) governs.
