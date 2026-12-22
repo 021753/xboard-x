@@ -3,10 +3,10 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { GithubOutlined, SafetyCertificateOutlined, SearchOutlined, TrophyOutlined } from '@ant-design/icons-vue'
 import LogoMark from '../components/LogoMark.vue'
-import { repos } from '../community'
+import { repos, loadGithubStats } from '../community'
 import { t } from '../locale'
 
-type Person = {login:string; avatar_url:string; html_url:string; contributions:number}
+type Person = {login:string; avatar_url:string;  contributions:number}
 type Certificate = {login:string; prs:number; commits:number}
 const auth = useRoute().query.auth
 const enabled = ref(false)
@@ -17,8 +17,7 @@ const pending = ref(false)
 const failed = ref(false)
 const totals = ref<(number|undefined)[]>([])
 const labels = computed(()=>[t('位贡献者','Contributors'),t('个已合并 PR','Merged PRs'),t('次代码提交','Commits'), 'GitHub Stars'])
-const maintainers = ['Mars','Ghost'].map(login=>({ login, avatar_url:'/community/'+login.toLowerCase()+'.jpg',html_url:'',contributions:0 }))
-const matches = computed(()=>[...maintainers,...people.value].filter(p=>p.login.toLowerCase().includes(query.value.trim().toLowerCase().replace(/^@/,''))))
+const matches = computed(()=>people.value.filter(p=>p.login.toLowerCase().includes(query.value.trim().toLowerCase().replace(/^@/,''))))
 const printCard = () => window.print()
 onMounted(async()=>{
   try {
@@ -29,47 +28,32 @@ onMounted(async()=>{
     certificate.value = data.certificate
   } catch { /* Public directory works independently of sign-in. */ }
 })
-watch(()=>repos.value.github, async (url,_,cleanup)=>{
+watch(()=>repos.value.github, (url,_,cleanup)=>{
   if (!url) return
-  const controller = new AbortController()
-  cleanup(()=>controller.abort())
-  const path = new URL(url).pathname
-  const base = '/repos'+path
+  let cancelled = false
+  async function refresh() {
+    if (document.hidden) return
+    try {
+      const data = await loadGithubStats()
+      if (cancelled) return
+      people.value = data.people ?? []
+      totals.value = [data.people?.length, data.merged, data.commits, data.stars]
+      failed.value = totals.value.some(n => n == null)
+    } catch {
+      if (!cancelled) failed.value = true
+    } finally {
+      if (!cancelled) pending.value = false
+    }
+  }
   pending.value = true
-  failed.value = false
-  people.value = []
-  totals.value = []
-  async function get(endpoint:string){
-    const r = await fetch('https://api.github.com'+endpoint,{signal:controller.signal})
-    if (!r.ok && r.status!==204) throw Error()
-    return r
-  }
-  const tasks = [
-    async ()=>{
-      for(let page=1;;page++){
-        const r = await get(base+'/contributors?per_page=100&page='+page)
-        if(r.status!==204) people.value.push(...await r.json())
-        if(!r.headers.get('Link')?.includes('rel="next"')) break
-      }
-      totals.value[0] = people.value.length
-    },
-    async ()=>{
-      const r = await get('/search/issues?per_page=1&q='+encodeURIComponent('repo:'+path.slice(1)+' is:pr is:merged'))
-      const data = await r.json()
-      if(!data.incomplete_results) totals.value[1] = data.total_count
-    },
-    async ()=>{
-      const r = await get(base+'/commits?per_page=1')
-      const last = r.headers.get('Link')?.match(/[?&]page=(\d+)>; rel="last"/)
-      totals.value[2] = last ? Number(last[1]) : (await r.json()).length
-    },
-    async ()=>{ totals.value[3] = (await (await get(base)).json()).stargazers_count },
-  ]
-  const results = await Promise.allSettled(tasks.map(task=>task()))
-  if(!controller.signal.aborted){
-    pending.value = false
-    failed.value = results.some(r=>r.status==='rejected')
-  }
+  void refresh()
+  const timer = window.setInterval(refresh, 120000)
+  document.addEventListener('visibilitychange', refresh)
+  cleanup(()=>{
+    cancelled = true
+    window.clearInterval(timer)
+    document.removeEventListener('visibilitychange', refresh)
+  })
 },{immediate:true})
 </script>
 
@@ -111,11 +95,11 @@ watch(()=>repos.value.github, async (url,_,cleanup)=>{
         </header>
         <p v-if="pending">{{ t('正在加载 GitHub 贡献记录…','Loading GitHub contributions…') }}</p>
         <p v-else-if="failed">{{ t('部分 GitHub 数据暂不可用。','Some GitHub data is unavailable.') }}</p>
-        <p v-else-if="!matches.length">{{ t('没有匹配的贡献者','No matching contributors') }}</p>
+        <p v-else-if="repos.github && !matches.length">{{ t('没有匹配的贡献者','No matching contributors') }}</p>
         <div class="people">
-          <component v-for="c in matches" :key="c.html_url || c.login" :is="c.html_url?'a':'div'" :href="c.html_url || undefined" target="_blank" rel="noopener noreferrer">
-            <img :src="c.avatar_url" alt="" loading="lazy"><div><b>{{ c.login }}</b><small>{{ c.html_url ? c.contributions+' commits' : t('项目维护者','Maintainer') }}</small></div>
-          </component>
+          <a v-for="c in matches" :key="c.login" :href="'https://github.com/'+encodeURIComponent(c.login)" target="_blank" rel="noopener noreferrer">
+            <img :src="c.avatar_url" alt="" loading="lazy"><div><b>{{ c.login }}</b><small>{{ c.contributions + t(' 次提交', c.contributions === 1 ? ' commit' : ' commits') }}</small></div>
+          </a>
         </div>
         <div id="repos">
           <a v-if="repos.github" :href="repos.github" target="_blank" rel="noopener noreferrer">GitHub ↗</a>

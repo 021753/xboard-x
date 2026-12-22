@@ -20,6 +20,7 @@ import { ensureSoftVersions, routeAdminSoftVersions } from './soft_versions'
 import { ensureTunnelDomains, routeAdminTunnelDomains } from './tunnel_domains'
 import { ensureCommunity, readCommunity, saveCommunity } from './community'
 import { contributorAuth } from './contributors'
+import { githubStats } from './githubStats'
 
 type Role = 'admin' | 'user'
 type Status = 'active' | 'disabled'
@@ -1761,10 +1762,15 @@ export async function handleAdminApi(req: Req, res: Res, registrationMode: 'conf
     send(res, 204, {}, req)
     return true
   }
-  if (/^\/api\/contributors\/(start|callback|status)$/.test(path) && method === 'GET') {
+  if (/^\/api\/contributors\/(start|callback|status|stats)$/.test(path) && method === 'GET') {
     try {
       await ensureSchema()
       const { github } = await readCommunity(pool, 'repos')
+      if (path === '/api/contributors/stats') {
+        res.setHeader('Cache-Control', 'no-store')
+        send(res, 200, await githubStats(github), req)
+        return true
+      }
       await contributorAuth(req, res, url, github)
     } catch {
       send(res, 503, { message: 'GitHub unavailable' }, req)

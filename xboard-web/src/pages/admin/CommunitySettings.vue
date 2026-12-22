@@ -53,7 +53,7 @@ async function save() {
 <template>
   <a-alert v-if="error" type="error" :message="error"><template #action><a-button @click="load">重试</a-button></template></a-alert>
   <a-spin v-else :spinning="!config || saving">
-    <a-form v-if="config" layout="vertical" :disabled="saving" @finish="save">
+    <a-form v-if="config" :model="config" layout="vertical" :disabled="saving" @finish="save">
       <a-card title="开源仓库">
         <div class="fields">
           <a-form-item label="GitHub"><a-input v-model:value="config.github" placeholder="https://github.com/组织/仓库" allow-clear /></a-form-item>

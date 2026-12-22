@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 import { GithubOutlined, MenuOutlined, CloseOutlined } from '@ant-design/icons-vue'
 import LogoMark from './LogoMark.vue'
 import { english, t } from '../locale'
-import { repos, loadRepos } from '../community'
+import { repos, loadRepos, loadGithubStats, githubStars } from '../community'
 
 const open = ref(false)
 const route = useRoute()
@@ -15,17 +15,12 @@ const links = computed(() => [
   ['/community', t('交流群','Community')], ['/sponsors', t('赞助商','Sponsors')],
   ['/contributors', t('贡献者','Contributors')], ['/feedback', t('反馈','Feedback')],
 ])
-const stars = ref('')
+const stars = computed(() => githubStars.value == null ? '' : new Intl.NumberFormat('en', { notation: 'compact' }).format(githubStars.value))
 onMounted(async () => {
   try {
     await loadRepos()
     if (!repos.value.github) return
-    const res = await fetch('https://api.github.com/repos' + new URL(repos.value.github).pathname)
-    if (!res.ok) return
-    const data = await res.json()
-    if (Number.isInteger(data.stargazers_count)) {
-      stars.value = new Intl.NumberFormat('en', { notation: 'compact' }).format(data.stargazers_count)
-    }
+    await loadGithubStats()
   } catch { /* 仓库统计不可用时仍可访问导航 */ }
 })
 </script>

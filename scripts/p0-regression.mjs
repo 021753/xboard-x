@@ -37,6 +37,52 @@ function load(entry, mocks = {}) {
   await assert.rejects(saveCommunity({ query: async () => [{ affectedRows: 0 }] }, input), { status: 409 })
 }
 
+// Exercise GitHub pagination, concurrent reads and partial outages without network access.
+{
+  const { githubStats } = load('xboard-web/server/githubStats.ts')
+  const original = globalThis.fetch
+  let calls = 0
+  try {
+    globalThis.fetch = async url => {
+      calls++
+      if (url.includes('/search/issues')) return Response.json({total_count: 0})
+      if (url.includes('/contributors?')) {
+        const page = Number(new URL(url).searchParams.get('page'))
+        return Response.json([{ login: 'user'+page, contributions: 2 }], {
+          headers: page === 1 ? {link:'<https://api.github.com/?page=2>; rel="next"'} : {},
+        })
+      }
+      if (url.includes('/commits?')) return Response.json([
+        {author:{login:'user1'}, parents:[{},{}]},
+        {author:{login:'newAuthor'}, parents:[{}]},
+        {author:{login:'user1'}, parents:[{}]},
+        {author:{login:'user2'}, parents:[]},
+      ])
+      return Response.json({stargazers_count: 0})
+    }
+    const repo = 'https://github.com/example/demo'
+    const pending = githubStats(repo)
+    assert.equal(pending, githubStats(repo))
+    const data = await pending
+    assert.deepEqual([data.people.length, data.merged, data.commits, data.stars], [3,0,4,0])
+    assert.equal(data.people.find(p=>p.login==='newAuthor').contributions, 1)
+    assert.equal(data.people.find(p=>p.login==='user1').contributions, 2)
+    assert.equal(await githubStats(repo), data)
+    assert.equal(calls, 5)
+    globalThis.fetch = async url => {
+      if (url.startsWith('https://api.github.com')) return new Response('', {status:403})
+      const payload = url.endsWith('/commits/main/')
+        ? { commitsRefRoute: {filters:{pagination:{hasNextPage:true}},commitGroups:[]} }
+        : { codeViewRepoRoute:{overview:{commitCount:'38'}}, codeViewLayoutRoute:{repo:{defaultBranch:'main'}}, sidebarAbout:{stargazerCount:7} }
+      return new Response('<script data-target="react-app.embeddedData">'+JSON.stringify({payload})+'</script>')
+    }
+    const partial = await githubStats(repo+'2')
+    assert.deepEqual([partial.people, partial.merged, partial.commits, partial.stars], [undefined,undefined,38,7])
+  } finally {
+    globalThis.fetch = original
+  }
+}
+
 const grid = load('src/utils/tableEditSql.ts')
 const cols = [{ name: 'name', column_type: 'text' }]
 assert.throws(() => grid.buildUpdateSql('t', cols, {name:'a'}, {name:'b'}, 'sqlite'), /主键/)
