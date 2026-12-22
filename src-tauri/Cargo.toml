@@ -1,0 +1,56 @@
+[package]
+name = "x-board"
+version = "2.3.2"
+description = "x-board 管理面板"
+authors = ["x-board"]
+edition = "2021"
+
+[lib]
+name = "x_board_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["full"] }
+mysql = { version = "26", features = ["rustls-tls-ring"] }
+postgres = "0.19"
+tiberius = { version = "0.12", default-features = false, features = ["tds73", "rustls"] }
+tokio-util = { version = "0.7", features = ["compat"] }
+futures-util = "0.3"
+oracle = "0.6"
+mongodb = "3"
+redis = { version = "0.27", features = ["tokio-comp"] }
+serialport = "4"
+uuid = { version = "1", features = ["v4"] }
+dirs = "6"
+parking_lot = "0.12"
+chrono = { version = "0.4", features = ["serde"] }
+rfd = "0.15"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "multipart", "gzip", "stream"] }
+sha2 = "0.10"
+lettre = { version = "0.11", default-features = false, features = ["smtp-transport", "builder", "rustls-tls"] }
+ring = "0.17"
+base64 = "0.22"
+hudsucker = { version = "0.25.0", default-features = false, features = ["rcgen-ca", "rustls-client", "http2", "decoder"] }
+http-body-util = "0.1.5"
+bytes = "1.12.2"
+time = "0.3.55"
+libc = "0.2"
+
+# Windows 用系统 WinCNG，避免 vendored OpenSSL 编译需要 Perl
+[target.'cfg(windows)'.dependencies]
+ssh2 = "0.9"
+
+[target.'cfg(not(windows))'.dependencies]
+ssh2 = { version = "0.9", features = ["vendored-openssl"] }
+
+[[bin]]
+name = "x-board"
+path = "src/main.rs"

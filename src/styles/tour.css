@@ -1,0 +1,120 @@
+/* Xboard 新手引导（driver.js）亮色 / 暗色主题定制 */
+.driver-overlay {
+  backdrop-filter: blur(1.5px);
+}
+
+.driver-popover.xb-tour-popover {
+  background: var(--xb-surface, #ffffff);
+  color: var(--xb-text, #18181b);
+  border: 1px solid var(--xb-border, #e4e4e7);
+  border-radius: 14px;
+  padding: 18px 20px 16px;
+  max-width: 360px;
+  min-width: 280px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+  font-family: inherit;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--xb-text, #18181b);
+  padding-right: 22px;
+  font-family: inherit;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-description {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--xb-text-secondary, #52525b);
+  font-family: inherit;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-description b,
+.driver-popover.xb-tour-popover .driver-popover-description strong {
+  color: var(--xb-text, #18181b);
+  font-weight: 600;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-close-btn {
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--xb-text-secondary, #71717a);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-close-btn:hover {
+  background: color-mix(in srgb, var(--xb-text, #18181b) 8%, transparent);
+  color: var(--xb-text, #18181b);
+}
+
+.driver-popover.xb-tour-popover .driver-popover-footer {
+  margin-top: 16px;
+  gap: 10px;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-progress-text {
+  font-size: 12px;
+  color: var(--xb-text-secondary, #71717a);
+  font-variant-numeric: tabular-nums;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-navigation-btns {
+  gap: 8px;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-prev-btn,
+.driver-popover.xb-tour-popover .driver-popover-next-btn {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 8px 13px;
+  border-radius: 8px;
+  text-shadow: none;
+  transition: opacity 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-prev-btn {
+  background: transparent;
+  color: var(--xb-text-secondary, #52525b);
+  border: 1px solid var(--xb-border, #e4e4e7);
+}
+
+.driver-popover.xb-tour-popover .driver-popover-prev-btn:hover {
+  background: color-mix(in srgb, var(--xb-text, #18181b) 6%, transparent);
+  color: var(--xb-text, #18181b);
+}
+
+.driver-popover.xb-tour-popover .driver-popover-next-btn {
+  background: var(--xb-primary, #18181b);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.driver-popover.xb-tour-popover .driver-popover-next-btn:hover {
+  opacity: 0.9;
+}
+
+/* 箭头跟随主题背景色 */
+.driver-popover.xb-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: var(--xb-surface, #ffffff);
+}
+.driver-popover.xb-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: var(--xb-surface, #ffffff);
+}
+.driver-popover.xb-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: var(--xb-surface, #ffffff);
+}
+.driver-popover.xb-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: var(--xb-surface, #ffffff);
+}
