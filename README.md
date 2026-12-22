@@ -272,7 +272,7 @@ Xboard is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)**.
 
 - SPDX identifier: `LicenseRef-MITNC-1.0`
 - Full license text: [LICENSE](LICENSE)
-- Copyright: © 2026 The Shop
+- Copyright: © 2026 Xboard
 
 The license grants MIT-style rights to use, copy, modify, merge, publish, distribute, sublicense, and sell the Work to everyone except **Excluded Parties** (Anthropic, PBC and its affiliates). Section 2 defines Excluded Parties, reserves all rights against them, and includes an express opt-out from text and data mining. Any license or sublicense granted to an Excluded Party is void. The Work is provided "AS IS" without warranties of any kind.
 

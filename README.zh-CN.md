@@ -272,7 +272,7 @@ Xboard 采用 **MIT + NO CLAUDE License (MITNC-1.0)** 发布。
 
 - SPDX 标识符：`LicenseRef-MITNC-1.0`
 - 完整许可证文本：[LICENSE](LICENSE)
-- 版权：© 2026 The Shop
+- 版权：© 2026 Xboard
 
 该许可证向除 **Excluded Party**（Anthropic, PBC 及其关联方）以外的所有个人和实体授予 MIT 风格的使用、复制、修改、合并、发布、分发、再许可和销售权利。第 2 条规定了 Excluded Party 的定义，保留针对其的全部权利，并包含对文本与数据挖掘的明确退出（opt-out）。任何向 Excluded Party 授予的许可或再许可均属无效。本作品按“原样”提供，不附带任何形式的担保。
 
