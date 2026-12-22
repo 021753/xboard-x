@@ -261,11 +261,6 @@ sudo systemctl restart xboard-web
 **桌面端仍能登录，但官网挂了**  
 正常。客户端不经过本服务。反过来：本服务起来了，桌面端仍直连 RDS，两边库要是同一套。
 
-
-pm2 stop xboard.
-
-pm2 restart xboard && pm2 list
-
 ## 问题反馈
 
 官网页脚和使用文档中的「问题反馈」可匿名提交。服务端初始化时自动创建 MySQL 表 `xb_feedback`，保存正文、可选联系方式、截图链接与提交时间。管理员登录后可在 `/admin/feedback` 分页查看。
@@ -288,3 +283,7 @@ pm2 restart xboard && pm2 list
 验证成功且 GitHub 能查到本人的提交或已合并 PR 时，可在 15 分钟内打印证书或保存 PDF。提交数取自 GitHub 默认分支。GitHub API 限流时部分统计可能暂不可用。
 
 官网 `/feedback` 提交的问题可在 `/admin/feedback` 管理。
+
+## 许可证
+
+Xboard 采用 **MIT + NO CLAUDE License (MITNC-1.0)** 发布。完整文本见 [LICENSE](../LICENSE)，SPDX 标识符为 `LicenseRef-MITNC-1.0`。
