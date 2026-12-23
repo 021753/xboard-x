@@ -1,5 +1,5 @@
 use super::client::{request_json, url_encode};
-use super::types::{CloudAd, CloudNote, CloudRelease};
+use super::types::{CloudNote, CloudRelease};
 use reqwest::Method;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -41,26 +41,6 @@ pub async fn cloud_latest_release(
     );
     let resp: Resp = request_json(Method::GET, &path, None, None).await?;
     Ok(resp.release)
-}
-
-#[tauri::command]
-pub async fn cloud_list_ads() -> Result<Vec<CloudAd>, String> {
-    request_json(Method::GET, "/api/cloud/ads", None, None).await
-}
-
-#[tauri::command]
-pub async fn cloud_track_ad_click(ad_id: i64, source: Option<String>) -> Result<(), String> {
-    let _: Value = request_json(
-        Method::POST,
-        "/api/cloud/ads/click",
-        None,
-        Some(json!({
-            "ad_id": ad_id,
-            "source": source.unwrap_or_else(|| "desktop".into()),
-        })),
-    )
-    .await?;
-    Ok(())
 }
 
 #[tauri::command]

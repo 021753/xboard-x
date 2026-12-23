@@ -86,16 +86,6 @@ pub struct CloudPlan {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CloudAd {
-    pub id: i64,
-    pub title: String,
-    pub slot: String,
-    pub content: String,
-    pub link: String,
-    pub image: String,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub struct CloudRelease {
     pub id: i64,

@@ -211,11 +211,9 @@ pub fn run() {
             account::profile_sync::sync_profiles,
             account::cloud_misc::cloud_notes_pull,
             account::cloud_misc::cloud_notes_push,
-            account::cloud_misc::cloud_list_ads,
             account::cloud_misc::cloud_latest_release,
             updater::download_app_update,
             updater::cancel_app_update,
-            account::cloud_misc::cloud_track_ad_click,
             account::cloud_misc::cloud_track_visit,
             account::cloud_misc::cloud_upload_image,
             // 软件服务与环境管理

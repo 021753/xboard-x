@@ -1611,29 +1611,6 @@ export function cloudNotesPush(token: string, notes: CloudNote[]): Promise<numbe
   return invoke('cloud_notes_push', { token, notes })
 }
 
-export interface CloudAd {
-  id: number
-  title: string
-  slot: string
-  content: string
-  link: string
-  image: string
-}
-
-function pickAdsPayload(data: unknown): CloudAd[] {
-  if (Array.isArray(data)) return data as CloudAd[]
-  if (data && typeof data === 'object' && Array.isArray((data as { ads?: unknown }).ads)) {
-    return (data as { ads: CloudAd[] }).ads
-  }
-  return []
-}
-
-async function fetchAds(url: string): Promise<CloudAd[]> {
-  const response = await fetch(url)
-  if (!response.ok) return []
-  return pickAdsPayload(await response.json())
-}
-
 function desktopVisitorId() {
   const key = 'xb-desktop-id'
   const existing = localStorage.getItem(key)
@@ -1663,32 +1640,6 @@ export async function trackDesktopVisit(payload: {
     /* desktop stays on Tauri cloud; skip local website API */
     return false
   }
-}
-
-export async function cloudTrackAdClick(adId: number, source = 'client'): Promise<void> {
-  try {
-    await invoke('cloud_track_ad_click', { adId, source })
-  } catch {
-    /* ignore when cloud is unavailable */
-  }
-}
-
-export async function cloudListAds(): Promise<CloudAd[]> {
-  try {
-    const ads = pickAdsPayload(await invoke('cloud_list_ads'))
-    if (ads.length) return ads
-  } catch {
-    /* fallback to website API */
-  }
-  for (const url of ['/api/ads', 'http://127.0.0.1:5174/api/ads']) {
-    try {
-      const ads = await fetchAds(url)
-      if (ads.length) return ads
-    } catch {
-      /* try next */
-    }
-  }
-  return []
 }
 
 export function aiChat(

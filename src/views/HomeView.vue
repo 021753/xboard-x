@@ -5,7 +5,7 @@ import { computed, defineAsyncComponent, onActivated, onDeactivated, onMounted, 
 import { useRouter } from 'vue-router'
 import { NButton, NIcon, NInput, NModal, useDialog, useMessage, type DropdownOption } from 'naive-ui'
 import { AddOutline, DesktopOutline, SearchOutline } from '@vicons/ionicons5'
-import { api, cloudListAds, cloudTrackAdClick, type CloudAd, type MysqlCfg, type QueryResult } from '@/api'
+import { api, type MysqlCfg, type QueryResult } from '@/api'
 import { isWriteSql } from '@/utils/extractSql'
 import { recordsFromQuery } from '@/utils/exportResult'
 import { withTimeout } from '@/utils/timeout'
@@ -45,29 +45,6 @@ const homeDbs = ref<string[]>([])
 const homeTables = ref<string[]>([])
 const homeColumns = ref<Record<string, string>>({})
 const homeLive = ref(false)
-const AD_DISMISS_KEY = 'xb-sidebar-ads-dismissed-v2'
-const dismissedAdIds = ref<Set<string>>(readDismissedAdIds())
-const allSidebarAds = ref<CloudAd[]>([])
-const adIndex = ref(0)
-const adHover = ref(false)
-const sidebarAds = computed(() =>
-  allSidebarAds.value.filter((item) => !dismissedAdIds.value.has(String(item.id))),
-)
-const sidebarAd = computed(() => sidebarAds.value[adIndex.value] || sidebarAds.value[0] || null)
-let adTimer: number | null = null
-
-function readDismissedAdIds() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(AD_DISMISS_KEY) || '[]')
-    return new Set(Array.isArray(raw) ? raw.map(String) : [])
-  } catch {
-    return new Set<string>()
-  }
-}
-
-function persistDismissed() {
-  localStorage.setItem(AD_DISMISS_KEY, JSON.stringify([...dismissedAdIds.value]))
-}
 const leftWidth = ref(Number(localStorage.getItem('xb-home-left-width')) || 320)
 const leftResizing = ref(false)
 const LEFT_MIN = 260
@@ -908,116 +885,23 @@ async function saveWizard(draft: ConnDraft) {
   }
 }
 
-function pickSidebarAds(ads: CloudAd[]) {
-  const withImage = ads.filter((item) => String(item.image || '').trim())
-  const sidebar = withImage.filter((item) => {
-    const slot = String(item.slot || '')
-    return !slot || slot.includes('侧栏') || slot.includes('客户端') || slot.toLowerCase().includes('sidebar')
-  })
-  return sidebar.length ? sidebar : withImage
-}
-
-function stopAdLoop() {
-  if (adTimer != null) {
-    window.clearInterval(adTimer)
-    adTimer = null
-  }
-}
-
-function startAdLoop() {
-  stopAdLoop()
-  if (sidebarAds.value.length < 2) return
-  adTimer = window.setInterval(() => {
-    if (adHover.value) return
-    adIndex.value = (adIndex.value + 1) % sidebarAds.value.length
-  }, 5000)
-}
-
-async function loadSidebarAd() {
-  try {
-    allSidebarAds.value = pickSidebarAds(await cloudListAds())
-    if (adIndex.value >= sidebarAds.value.length) adIndex.value = 0
-    startAdLoop()
-  } catch {
-    allSidebarAds.value = []
-    stopAdLoop()
-  }
-}
-
-function goAd(index: number) {
-  if (!sidebarAds.value.length) return
-  adIndex.value = (index + sidebarAds.value.length) % sidebarAds.value.length
-  startAdLoop()
-}
-
-function dismissSidebarAd() {
-  const ad = sidebarAd.value
-  if (!ad) return
-  const next = new Set(dismissedAdIds.value)
-  next.add(String(ad.id))
-  dismissedAdIds.value = next
-  persistDismissed()
-  if (adIndex.value >= sidebarAds.value.length) adIndex.value = 0
-  startAdLoop()
-}
-
-async function openSidebarAd(event: MouseEvent) {
-  const ad = sidebarAd.value
-  if (!ad) return
-  event.preventDefault()
-  void cloudTrackAdClick(ad.id)
-  if (!ad.link) return
-  try {
-    const { open } = await import('@tauri-apps/plugin-shell')
-    await open(ad.link)
-  } catch {
-    window.open(ad.link, '_blank', 'noopener')
-  }
-}
-
-let adInitTimer: number | null = null
 let homeAlive = true
-
-function clearAdInitTimer() {
-  if (adInitTimer != null) {
-    window.clearTimeout(adInitTimer)
-    adInitTimer = null
-  }
-}
 
 onMounted(() => {
   homeAlive = true
   void sessions.init()
-  clearAdInitTimer()
-  adInitTimer = window.setTimeout(() => {
-    adInitTimer = null
-    if (homeAlive) void loadSidebarAd()
-  }, 1600)
 })
 onActivated(() => {
   homeAlive = true
-  if (!allSidebarAds.value.length) {
-    clearAdInitTimer()
-    adInitTimer = window.setTimeout(() => {
-      adInitTimer = null
-      if (homeAlive) void loadSidebarAd()
-    }, 600)
-  } else {
-    startAdLoop()
-  }
 })
 
 onDeactivated(() => {
   homeAlive = false
-  clearAdInitTimer()
-  stopAdLoop()
 })
 
 onUnmounted(() => {
   homeAlive = false
-  clearAdInitTimer()
   if (schemaTimer != null) window.clearTimeout(schemaTimer)
-  stopAdLoop()
   stopLeftResize()
 })
 </script>
@@ -1074,42 +958,6 @@ onUnmounted(() => {
       </div>
       <div v-else class="conn-empty">
         {{ search.trim() ? '没有匹配的连接' : '还没有连接，点击右上角新建' }}
-      </div>
-
-      <div
-        v-if="sidebarAd"
-        class="home-banner"
-        @mouseenter="adHover = true"
-        @mouseleave="adHover = false"
-      >
-        <a
-          :href="sidebarAd.link || undefined"
-          :target="sidebarAd.link ? '_blank' : undefined"
-          rel="noreferrer"
-          @click="openSidebarAd"
-        >
-          <img
-            v-if="sidebarAd.image"
-            :key="sidebarAd.id"
-            :src="sidebarAd.image"
-            :alt="sidebarAd.title"
-          />
-          <div v-else class="ad-text">
-            <strong>{{ sidebarAd.title }}</strong>
-            <p>{{ sidebarAd.content }}</p>
-          </div>
-        </a>
-        <button type="button" class="ad-close" title="关闭广告" @click.stop="dismissSidebarAd">×</button>
-        <div v-if="sidebarAds.length > 1" class="ad-dots">
-          <button
-            v-for="(item, index) in sidebarAds"
-            :key="item.id"
-            type="button"
-            :class="{ on: index === adIndex }"
-            :aria-label="item.title"
-            @click="goAd(index)"
-          />
-        </div>
       </div>
     </section>
 
@@ -1446,106 +1294,4 @@ onUnmounted(() => {
   font-size: 13px;
 }
 
-.home-banner {
-  position: relative;
-  flex-shrink: 0;
-  display: block;
-  margin: 12px 0 10px;
-  border-radius: 10px;
-  overflow: hidden;
-  line-height: 0;
-}
-
-.home-banner a {
-  display: block;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.home-banner img {
-  display: block;
-  width: 100%;
-  min-height: 88px;
-  max-height: 140px;
-  object-fit: cover;
-  height: auto;
-  animation: ad-fade 0.45s ease;
-}
-
-.ad-text {
-  padding: 14px 16px 18px;
-  background: linear-gradient(135deg, #111827, #1f2937);
-  color: #fff;
-  line-height: 1.4;
-}
-
-.ad-text strong {
-  display: block;
-  font-size: 13px;
-}
-
-.ad-text p {
-  margin: 6px 0 0;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.ad-close {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  z-index: 2;
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.28);
-  color: #fff;
-  font-size: 11px;
-  line-height: 16px;
-  text-align: center;
-  cursor: pointer;
-  opacity: 0.42;
-}
-
-.home-banner:hover .ad-close {
-  opacity: 0.72;
-}
-
-.ad-close:hover {
-  opacity: 0.95 !important;
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.ad-dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8px;
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  z-index: 1;
-}
-
-.ad-dots button {
-  width: 6px;
-  height: 6px;
-  padding: 0;
-  border: 0;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.45);
-  cursor: pointer;
-}
-
-.ad-dots button.on {
-  width: 14px;
-  background: #fff;
-}
-
-@keyframes ad-fade {
-  from { opacity: 0.35; }
-  to { opacity: 1; }
-}
 </style>
