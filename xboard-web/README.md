@@ -265,7 +265,7 @@ sudo systemctl restart xboard-web
 
 官网页脚和使用文档中的「问题反馈」可匿名提交。服务端初始化时自动创建 MySQL 表 `xb_feedback`，保存正文、可选联系方式、截图链接与提交时间。管理员登录后可在 `/admin/feedback` 分页查看。
 
-每条反馈可附一张不超过 5 MB 的 PNG、JPEG 或 WebP 图片。请在服务端配置 `XB_IMG_KEY` 并重启服务。截图由服务端转发至星云图，反向代理需允许至少 7 MB 的 JSON 请求体。
+每条反馈可附一张不超过 5 MB 的 PNG、JPEG 或 WebP 图片。请在服务端配置 `XB_IMG_KEY` 并重启服务。截图由服务端转发至配置的图床服务，反向代理需允许至少 7 MB 的 JSON 请求体。
 
 ## 官网社区设置
 

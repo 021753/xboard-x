@@ -313,7 +313,7 @@ function onJarPicked(payload: { path: string; name: string; isDir: boolean }) {
               v-model:value="jvmOpts"
               type="textarea"
               :autosize="{ minRows: 2, maxRows: 4 }"
-              placeholder='-Xmx1024M -Xms256M -DMARSADMIN_CORS_ALLOWED_ORIGIN_PATTERNS="https://example.com,http://localhost:[*]"'
+              placeholder='-Xmx1024M -Xms256M -DAPP_CORS_ALLOWED_ORIGIN_PATTERNS="https://example.com,http://localhost:[*]"'
               @update:value="syncCmd"
             />
           </div>
