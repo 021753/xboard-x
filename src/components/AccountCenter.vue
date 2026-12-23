@@ -311,7 +311,7 @@ function buildBenefits(targetSlug: string, opts: { devLimit?: number; opsLimit?:
       key: 'tunnel',
       icon: GitNetworkOutline,
       title: '内网穿透',
-      desc: vip ? `最多 ${tunnelCount} 条隧道 · 实时流量监控` : '免费 1 条，VIP 最高 10 条隧道',
+      desc: vip ? `最多 ${tunnelCount} 条隧道 · 实时流量监控` : '免费 1 条，会员最高 10 条隧道',
       free: true,
       tag: vip ? `${tunnelCount} 条` : '免费 1 条',
     },
@@ -319,7 +319,7 @@ function buildBenefits(targetSlug: string, opts: { devLimit?: number; opsLimit?:
       key: 'cloud',
       icon: CloudOutline,
       title: '端到端加密云存储',
-      desc: vip ? `${storageText} 云空间，图床/云笔记/配置同步` : `免费 ${storageText}，VIP 最高 2GB`,
+      desc: vip ? `${storageText} 云空间，图床/云笔记/配置同步` : `免费 ${storageText}，会员最高 2GB`,
       free: true,
       tag: storageText,
     },
@@ -327,7 +327,7 @@ function buildBenefits(targetSlug: string, opts: { devLimit?: number; opsLimit?:
       key: 'sync',
       icon: SyncOutline,
       title: '多设备实时同步',
-      desc: vip ? `最多 ${devDevices} 台设备同时在线，连接与配置自动漫游` : `当前 ${devDevices} 台设备，升级 VIP 支持 3–6 台`,
+      desc: vip ? `最多 ${devDevices} 台设备同时在线，连接与配置自动漫游` : `当前 ${devDevices} 台设备，升级会员支持更多设备`,
       free: false,
       tag: `${devDevices} 台设备`,
     },
@@ -337,7 +337,7 @@ function buildBenefits(targetSlug: string, opts: { devLimit?: number; opsLimit?:
       title: 'AI 助手与工具箱',
       desc: 'AI 查库写 SQL、AI 运维诊断、批量去背景与文件转换',
       free: false,
-      tag: 'VIP 专享',
+      tag: '会员专享',
     },
     {
       key: 'ops',
@@ -345,7 +345,7 @@ function buildBenefits(targetSlug: string, opts: { devLimit?: number; opsLimit?:
       title: '运维与压测增强',
       desc: '多服务器 Docker / 站点一键部署、SSL 自动续期与高并发压测',
       free: false,
-      tag: 'VIP 专享',
+      tag: '会员专享',
     },
     {
       key: 'beta',
@@ -358,8 +358,8 @@ function buildBenefits(targetSlug: string, opts: { devLimit?: number; opsLimit?:
     {
       key: 'badge',
       icon: RibbonOutline,
-      title: 'VIP 专属徽章',
-      desc: '尊贵会员身份标识，全桌面端（Win/Mac/Linux）通用',
+      title: '会员专属徽章',
+      desc: '会员身份标识，全桌面端（Win/Mac/Linux）通用',
       free: false,
       tag: '全桌面端',
     },
@@ -873,14 +873,14 @@ async function submitDelete() {
             <div>
               <h3>{{ planLabel() }}</h3>
               <p>
-                {{ isVip ? '已解锁高级会员权益' : '升级高级会员，解锁更多连接数与 VIP 权益' }}
+                {{ isVip ? '已解锁会员权益' : '升级会员可获得更多连接数与云端权益' }}
                 <span v-if="cloud.planExpiresAt"> · 到期 {{ cloud.planExpiresAt }}</span>
               </p>
               <p class="vip-quota-line">{{ currentQuotaSummary }}</p>
             </div>
             <div class="vip-actions">
               <button type="button" class="old-tip" @click="openRedeem">兑换激活码</button>
-              <NButton type="primary" size="small" @click="openPay">{{ isVip ? '管理套餐' : '立即升级' }}</NButton>
+              <NButton type="primary" size="small" @click="openPay">{{ isVip ? '管理套餐' : '升级套餐' }}</NButton>
             </div>
           </div>
           <h4>会员权益</h4>
@@ -893,10 +893,10 @@ async function submitDelete() {
               <small v-else-if="item.free || isVip" class="ok">
                 {{ item.tag ? `${item.tag} · 已解锁` : '已解锁' }}
               </small>
-              <small v-else>{{ item.tag || 'VIP 专享' }}</small>
+              <small v-else>{{ item.tag || '会员专享' }}</small>
             </article>
           </div>
-          <p class="foot-tip">* 升级高级会员可获得更多云端存储空间</p>
+          <p class="foot-tip">* 升级会员可获得更多云端存储空间</p>
         </section>
         <section v-else-if="nav === 'data'" class="pane data-pane">
           <h4 class="quiet">数据模式</h4>

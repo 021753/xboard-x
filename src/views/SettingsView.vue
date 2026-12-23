@@ -34,8 +34,6 @@ import { ACCENT_PRESETS } from '@/constants/accents'
 import { useAppUpdateStore } from '@/stores/appUpdate'
 import { useSettingsStore } from '@/stores/settings'
 import { startOnboardingTour } from '@/utils/onboardingTour'
-import marsAvatar from '@/assets/avatars/mars.jpg'
-import ghostAvatar from '@/assets/avatars/ghost.jpg'
 
 type SectionId = 'appearance' | 'tray' | 'database' | 'ai' | 'update' | 'about'
 
@@ -198,45 +196,6 @@ async function testAiConnection() {
     testingAi.value = false
   }
 }
-
-const authors = [
-  {
-    id: 'mars',
-    name: '程序员 Mars',
-    role: '项目创始人 · 架构操盘手',
-    avatarUrl: marsAvatar,
-    skills: [
-      '从 0 到 1 开发 Xboard：广受大家的一致好评，用过的都说好',
-      '把 MySQL / Redis / SSH 这些脏活做成可复用的本地服务中台，而不是一堆脚本拼盘',
-      '对性能、稳定性和长期可维护性极度偏执，功能能落地才进主线',
-    ],
-    experience: [
-      '火星编程导航，火星云创始人，MarsAdmin开源作者，抖音技术博主',
-      '8 年全栈实战，服务端、桌面端、企业级项目都亲手扛过上线',
-      '把 AI 编程压进工程工具链，让本地环境管理从「折腾半天」变成「一键开干」',
-    ],
-    experienceTitle: '个人创业经历',
-    tags: ['8年全栈', '产品型技术人', '创业者', 'AI 工程化'],
-  },
-  {
-    id: 'ghost',
-    name: '程序员 Ghost',
-    role: '核心合伙人 · 全栈落地与体验操盘',
-    avatarUrl: ghostAvatar,
-    skills: [
-      '跨端全栈一把梭：界面交互、状态架构、Rust Command 联调都能自己闭环',
-      '擅长把复杂工作区做成「专业但不劝退」——树、编辑器、终端都得顺手',
-      '组件化、工程规范和细节打磨同步推进，代码能跑，界面也经得起看',
-    ],
-    experience: [
-      '操盘 Xboard 全量工作区：SQL 编辑、Redis 洞察、SSH 终端一体成型',
-      '把库表树、查询历史、导入导出这些高频路径打到开箱即用',
-      '5 年全栈 + 微服务实战，能在桌面端把「好用」做成默认选项，而不是售后补丁',
-    ],
-    experienceTitle: '工作职责',
-    tags: ['5年全栈', '体验架构', '工程落地', '跨端交付'],
-  },
-]
 
 const techTags = ['Rust', 'Tauri 2', 'Vue 3', 'Naive UI', 'MySQL', 'Redis', 'SSH', 'SQLite']
 
@@ -723,54 +682,18 @@ function selectSection(id: SectionId) {
             <div class="st-divider" />
 
             <div class="st-field-block">
-              <div class="st-field-label">开源作者</div>
-              <div class="st-author-list">
-                <div v-for="author in authors" :key="author.id" class="st-author-card">
-                  <div class="st-author-head">
-                    <img class="st-author-avatar" :src="author.avatarUrl" :alt="author.name" draggable="false" />
-                    <div>
-                      <div class="st-author-name">{{ author.name }}</div>
-                      <div class="st-author-role">{{ author.role }}</div>
-                    </div>
-                  </div>
-                  <div class="st-author-body">
-                    <div class="st-author-col">
-                      <p class="st-col-title">个人擅长技能</p>
-                      <ul>
-                        <li v-for="item in author.skills" :key="item">{{ item }}</li>
-                      </ul>
-                    </div>
-                    <div class="st-author-col">
-                      <p class="st-col-title">{{ author.experienceTitle }}</p>
-                      <ul>
-                        <li v-for="item in author.experience" :key="item">{{ item }}</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="st-author-tags">
-                    <NTag v-for="tag in author.tags" :key="tag" size="small" round :bordered="false" class="st-skill-tag">
-                      {{ tag }}
-                    </NTag>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="st-divider" />
-
-            <div class="st-field-block">
               <div class="st-field-label">技术方向</div>
               <div class="st-tech-tags">
                 <NTag v-for="tag in techTags" :key="tag" size="small" round class="st-tech-tag">
                   {{ tag }}
                 </NTag>
               </div>
-              <p class="st-hint">团队长期聚焦桌面工具与本地服务治理，持续打磨 Xboard 的核心体验，欢迎反馈与共建。</p>
+              <p class="st-hint">聚焦桌面工具与本地服务治理，持续打磨 Xboard 的核心体验，欢迎反馈与共建。</p>
             </div>
 
             <div class="st-copyright">
-              <span>© 2025–{{ new Date().getFullYear() }} Xboard · Mars &amp; Ghost. All Rights Reserved.</span>
-              <span class="st-copyright-note">本软件及其界面设计与源代码受著作权法保护，未经授权禁止反编译、修改或用于商业二次分发。</span>
+              <span>© 2025–{{ new Date().getFullYear() }} Xboard. All Rights Reserved.</span>
+              <span class="st-copyright-note">本软件基于 MIT + NO CLAUDE License (MITNC-1.0) 开源，详见项目 LICENSE 文件。</span>
             </div>
           </section>
         </div>
@@ -1344,76 +1267,6 @@ function selectSection(id: SectionId) {
   color: var(--xb-text-muted);
 }
 
-.st-author-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.st-author-card {
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--xb-border);
-  background: var(--xb-surface);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.st-author-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.st-author-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--xb-border);
-}
-
-.st-author-name {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--xb-text);
-}
-
-.st-author-role {
-  font-size: 12px;
-  color: var(--xb-text-muted);
-  margin-top: 2px;
-}
-
-.st-author-body {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.st-author-col {
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--xb-surface-inset);
-}
-
-.st-col-title {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--xb-text);
-}
-
-.st-author-col ul {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--xb-text-secondary);
-}
-
-.st-author-tags,
 .st-tech-tags {
   display: flex;
   flex-wrap: wrap;
@@ -1462,8 +1315,7 @@ function selectSection(id: SectionId) {
   }
 
   .st-choice-grid,
-  .st-form-grid,
-  .st-author-body {
+  .st-form-grid {
     grid-template-columns: 1fr;
   }
 }
