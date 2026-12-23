@@ -1,7 +1,7 @@
 <script setup lang="ts">
 defineOptions({ name: 'HomeView' })
 
-import { computed, defineAsyncComponent, onActivated, onDeactivated, onMounted, onUnmounted, ref, watch, type VNode } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, watch, type VNode } from 'vue'
 import { useRouter } from 'vue-router'
 import { NButton, NIcon, NInput, NModal, useDialog, useMessage, type DropdownOption } from 'naive-ui'
 import { AddOutline, DesktopOutline, SearchOutline } from '@vicons/ionicons5'
@@ -885,24 +885,8 @@ async function saveWizard(draft: ConnDraft) {
   }
 }
 
-let homeAlive = true
-
 onMounted(() => {
-  homeAlive = true
   void sessions.init()
-})
-onActivated(() => {
-  homeAlive = true
-})
-
-onDeactivated(() => {
-  homeAlive = false
-})
-
-onUnmounted(() => {
-  homeAlive = false
-  if (schemaTimer != null) window.clearTimeout(schemaTimer)
-  stopLeftResize()
 })
 </script>
 
