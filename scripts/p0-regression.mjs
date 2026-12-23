@@ -23,7 +23,7 @@ function load(entry, mocks = {}) {
     revision: 1,
     groups: [
       { name: 'QQ', type: 'qq', enabled: true, number: '123456' },
-      { name: 'WeChat', type: 'wechat', enabled: false, qr: '/wechat-group.jpg' },
+      { name: 'WeChat', type: 'wechat', enabled: false, qr: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==' },
     ],
   }
   const config = validateCommunity(input)
