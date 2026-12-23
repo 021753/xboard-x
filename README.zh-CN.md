@@ -12,6 +12,41 @@
 
 ---
 
+## ⚠️ 分叉维护备忘录（发布前必读）
+
+> 本仓库由原项目分叉并清理而来（已移除原厂商广告、赞助商信息与原作者个人信息）。**发布版本前，必须完成以下两项替换，否则相关功能不可用或无法签名：**
+
+### 1️⃣ 云端 API 占位符（`your-server.example`）
+
+本项目原本连接原厂商服务器 `xboard.com.cn`，分叉时已全部替换为占位符 **`your-server.example`**。部署自建服务端（`xboard-web`）后，需要把以下位置的占位符替换为你的真实域名，登录 / 云同步 / 自动更新 / 支付等云端功能才能正常工作：
+
+| 文件 | 位置 | 说明 |
+| --- | --- | --- |
+| `src-tauri/src/account/client.rs` | `DEFAULT_API_BASE` 常量（约第 9 行） | 桌面端编译内置的云端 API 默认地址，**必须**替换后重新编译 |
+| `scripts/tauri-runner.mjs` | `REMOTE_API_BASE` 常量（约第 6 行） | `npm run tauri pro` 模式连接的线上 API 地址 |
+| `xboard-web/server/cloud.ts` | `PUBLIC_URL` 默认值（约第 35 行） | 服务端生成下载链接等的公开地址（可用环境变量 `XB_PUBLIC_URL` 覆盖，无需改代码） |
+| `xboard-web/server/pay.ts` | `PUBLIC_URL` 默认值（约第 7 行） | 支付回调地址（同样可用 `XB_PUBLIC_URL` 覆盖） |
+| `xboard-web/server/contributors.ts` | `XB_GITHUB_CALLBACK` 默认值（约第 7 行） | GitHub OAuth 回调地址（可用环境变量 `XB_GITHUB_CALLBACK` 覆盖） |
+| `xboard-web/server/security.ts` | `DEFAULT_ORIGINS`（约第 90 行） | CORS 白名单默认域名（建议用环境变量 `XB_CORS_ORIGINS` 覆盖） |
+
+> 💡 提示：`xboard-web/server/` 下的 4 处都支持环境变量覆盖，正式部署时优先配置 `.env`，不改代码也可以；**`client.rs` 这一处必须改代码并重新编译**。未替换时应用可正常离线运行，仅云端功能静默不可用。
+
+全局搜索方法：`grep -rn "your-server.example" src/ src-tauri/ scripts/ xboard-web/server/`
+
+### 2️⃣ macOS 签名与公证身份
+
+原厂商的签名身份（公司名与 Team ID）已从 `scripts/release-mac.mjs` 中移除，现在**必须通过环境变量提供你自己的开发者证书**，否则 macOS 打包会在环境检查阶段直接报错终止：
+
+| 环境变量 | 说明 |
+| --- | --- |
+| `APPLE_SIGNING_IDENTITY` | 钥匙串中你的 Developer ID Application 证书完整名称（如 `Developer ID Application: Your Company (XXXXXXXXXX)`） |
+| `APPLE_TEAM_ID` | 你的 Apple 开发者团队 ID（10 位字符） |
+| `NOTARY_PROFILE`（可选） | notarytool 钥匙串配置名，默认 `xboard-notary`，可用 `xcrun notarytool store-credentials` 自定义 |
+
+配置步骤见下文 [macOS 签名与公证](#macos-签名与公证) 章节。Windows（NSIS）打包不受影响。
+
+---
+
 Xboard 将数据库连接、远程终端和 HTTP 请求集中在同一个窗口中。当接口返回过期数据时，你可以重放请求、在 Redis 中检查缓存值、与数据库记录比对，并通过 SSH 查看服务器日志。
 
 连接配置默认保存在本机。无需运行 Web 服务即可在本地使用；账号同步与 AI 辅助均为可选功能。
@@ -203,7 +238,7 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 node build.mjs 2.4.0 --arch all
 ```
 
-对外分发前，请在钥匙串中安装 Developer ID Application 证书及其私钥。将 `APPLE_SIGNING_IDENTITY` 设置为完整身份名称，将 `APPLE_TEAM_ID` 设置为团队 ID。仅创建证书签名请求无法用于签署应用。
+对外分发前，请在钥匙串中安装 Developer ID Application 证书及其私钥。将 `APPLE_SIGNING_IDENTITY` 设置为完整身份名称，将 `APPLE_TEAM_ID` 设置为团队 ID（⚠️ 本分叉不再内置任何签名身份，未设置这两个环境变量时打包会直接失败，详见[分叉维护备忘录](#️-分叉维护备忘录发布前必读)）。仅创建证书签名请求无法用于签署应用。
 
 ```sh
 security find-identity -v -p codesigning
