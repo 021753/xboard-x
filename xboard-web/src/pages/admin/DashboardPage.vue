@@ -3,11 +3,9 @@ import { onMounted, ref } from 'vue'
 import {
   ApiOutlined,
   EyeOutlined,
-  NotificationOutlined,
   PayCircleOutlined,
   ShoppingCartOutlined,
   TeamOutlined,
-  ThunderboltOutlined,
   UserOutlined,
 } from '@ant-design/icons-vue'
 import AdminLineChart from '../../components/AdminLineChart.vue'
@@ -82,22 +80,6 @@ onMounted(async () => {
         </a-col>
         <a-col :xs="12" :sm="12" :md="6">
           <a-card :bordered="false">
-            <a-statistic title="在投广告" :value="stats.ads">
-              <template #prefix><NotificationOutlined style="color: #eb2f96" /></template>
-            </a-statistic>
-            <div class="adm-stat-sub">启用中的广告位</div>
-          </a-card>
-        </a-col>
-        <a-col :xs="12" :sm="12" :md="6">
-          <a-card :bordered="false">
-            <a-statistic title="今日广告点击" :value="stats.adClicksToday">
-              <template #prefix><ThunderboltOutlined style="color: #faad14" /></template>
-            </a-statistic>
-            <div class="adm-stat-sub">累计 {{ stats.adClicks }}</div>
-          </a-card>
-        </a-col>
-        <a-col :xs="12" :sm="12" :md="6">
-          <a-card :bordered="false">
             <a-statistic title="今日访问 (PV)" :value="stats.visitsToday">
               <template #prefix><EyeOutlined style="color: #13c2c2" /></template>
             </a-statistic>
@@ -115,35 +97,13 @@ onMounted(async () => {
       </a-row>
 
       <a-card :bordered="false" title="近 14 日趋势">
-        <template #extra><span class="adm-sub-text">访问量、独立访客与广告点击（按天汇总）</span></template>
+        <template #extra><span class="adm-sub-text">访问量与独立访客（按天汇总）</span></template>
         <div class="adm-chart-wrap">
           <AdminLineChart :series="stats.series" />
         </div>
       </a-card>
 
       <a-row :gutter="[16, 16]">
-        <a-col :xs="24" :lg="12">
-          <a-card :bordered="false" title="广告点击排行" style="height: 100%">
-            <a-empty v-if="!stats.adRank.length" description="还没有广告点击" />
-            <a-space v-else direction="vertical" style="width: 100%" :size="14">
-              <div v-for="item in stats.adRank" :key="item.id">
-                <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 13px">
-                  <span>
-                    <strong>{{ item.title }}</strong>
-                    <span class="adm-sub-text" style="margin-left: 8px">{{ item.slot }} · 今日 {{ item.clicksToday }}</span>
-                  </span>
-                  <strong>{{ item.clicks }}</strong>
-                </div>
-                <a-progress
-                  :percent="Math.round((item.clicks / Math.max(1, stats.adRank[0]?.clicks || 1)) * 100)"
-                  :show-info="false"
-                  size="small"
-                />
-              </div>
-            </a-space>
-          </a-card>
-        </a-col>
-
         <a-col :xs="24" :lg="12">
           <a-card :bordered="false" title="连接类型 & 热门页面" style="height: 100%">
             <div style="margin-bottom: 18px">

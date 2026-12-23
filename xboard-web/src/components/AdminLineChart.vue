@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 const props = defineProps<{
-  series: { date: string; visits: number; visitors: number; clicks: number }[]
+  series: { date: string; visits: number; visitors: number }[]
 }>()
 
 const wrapRef = ref<HTMLElement | null>(null)
@@ -28,13 +28,13 @@ onUnmounted(() => {
 })
 
 const values = computed(() => {
-  const rows = props.series.length ? props.series : [{ date: '', visits: 0, visitors: 0, clicks: 0 }]
-  const max = Math.max(1, ...rows.flatMap((item) => [item.visits, item.visitors, item.clicks]))
+  const rows = props.series.length ? props.series : [{ date: '', visits: 0, visitors: 0 }]
+  const max = Math.max(1, ...rows.flatMap((item) => [item.visits, item.visitors]))
   const w = width.value
   const innerW = w - pad.l - pad.r
   const innerH = height - pad.t - pad.b
   const step = rows.length > 1 ? innerW / (rows.length - 1) : innerW
-  const points = (key: 'visits' | 'visitors' | 'clicks') =>
+  const points = (key: 'visits' | 'visitors') =>
     rows.map((item, index) => ({
       x: pad.l + index * step,
       y: pad.t + innerH - (item[key] / max) * innerH,
@@ -45,7 +45,6 @@ const values = computed(() => {
     max,
     visits: points('visits'),
     visitors: points('visitors'),
-    clicks: points('clicks'),
     ticks: [0, Math.round(max / 2), max],
   }
 })
@@ -119,12 +118,10 @@ function onMove(event: MouseEvent) {
       <path class="fill" :d="area(values.visits)" />
       <path class="line visits" :d="smooth(values.visits)" />
       <path class="line visitors" :d="smooth(values.visitors)" />
-      <path class="line clicks" :d="smooth(values.clicks)" />
       <g v-if="hover !== null">
         <line class="guide" :x1="values.visits[hover].x" :x2="values.visits[hover].x" :y1="pad.t" :y2="height - pad.b" />
         <circle class="dot visits" :cx="values.visits[hover].x" :cy="values.visits[hover].y" r="4" />
         <circle class="dot visitors" :cx="values.visitors[hover].x" :cy="values.visitors[hover].y" r="4" />
-        <circle class="dot clicks" :cx="values.clicks[hover].x" :cy="values.clicks[hover].y" r="4" />
       </g>
       <text
         v-for="(item, index) in values.rows"
@@ -138,12 +135,10 @@ function onMove(event: MouseEvent) {
       <strong>{{ values.rows[hover].date }}</strong>
       <span>访问 {{ values.rows[hover].visits }}</span>
       <span>访客 {{ values.rows[hover].visitors }}</span>
-      <span>广告点击 {{ values.rows[hover].clicks }}</span>
     </div>
     <ul class="adm-legend">
       <li><i class="visits" />访问量</li>
       <li><i class="visitors" />独立访客</li>
-      <li><i class="clicks" />广告点击</li>
     </ul>
   </div>
 </template>

@@ -22,14 +22,9 @@ import { t } from '../locale'
         </div>
         <div>
           <h2>{{ t("联系我们", "Contact us") }}</h2>
-          <p>{{ t("程序员 Mars · 程序员 Ghost", "Mars and Ghost") }}</p>
-          <a href="mailto:wqexpore@163.com">wqexpore@163.com</a>
           <p>{{ t("本地优先，连接配置默认保存在你的设备上。", "Connection settings stay on this device by default.") }}</p>
         </div>
       </div>
-      <p class="beian">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2022022007号-13</a>
-      </p>
     </div>
   </footer>
 </template>

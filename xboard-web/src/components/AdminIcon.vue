@@ -30,11 +30,6 @@ defineProps<{ name: string }>()
       <path d="M7 5h10a1.5 1.5 0 0 1 1.5 1.5v12L12 16.2 5.5 18.5v-12A1.5 1.5 0 0 1 7 5Z" />
       <path d="M9 9h6M9 12h4" />
     </template>
-    <template v-else-if="name === 'ads'">
-      <path d="M4 10.5v3c0 .8.7 1.5 1.5 1.5H8l5.2 3.2a.8.8 0 0 0 1.2-.7V7a.8.8 0 0 0-1.2-.7L8 9.5H5.5A1.5 1.5 0 0 0 4 10.5Z" />
-      <path d="M18.2 9.2a3.4 3.4 0 0 1 0 5.6" />
-      <path d="M20.2 7.4a6 6 0 0 1 0 9.2" />
-    </template>
     <template v-else-if="name === 'visits'">
       <path d="M4 19V5" />
       <path d="M4 19h16" />

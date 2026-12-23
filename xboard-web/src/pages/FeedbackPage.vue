@@ -61,7 +61,6 @@ async function submit() {
       <h1>{{ t('问题反馈','Feedback') }}</h1>
       <p>{{ t('发现了问题，或是有新功能想法？请告诉我们你在做什么、期待的结果，以及实际发生了什么。','Found a bug or have an idea? Tell us what you tried, what you expected and what happened.') }}</p>
       <router-link to="/docs">{{ t('查看使用文档','Read the docs') }} ↗</router-link>
-      <router-link to="/community">{{ t('加入交流群','Join the community') }} ↗</router-link>
     </aside>
     <form class="feedback-form" @submit.prevent="submit">
       <label>{{ t("反馈内容", "Your feedback") }}

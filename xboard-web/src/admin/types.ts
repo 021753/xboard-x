@@ -66,21 +66,6 @@ export interface AdminConnection {
   createdAt: string | null
 }
 
-export interface AdminAd {
-  id: string
-  title: string
-  slot: string
-  content: string
-  link: string
-  image: string
-  status: 'active' | 'disabled'
-  startAt: string
-  endAt: string
-  createdAt: string
-  clicks: number
-  clicksToday: number
-}
-
 export interface AdminRelease {
   id: string
   version: string
@@ -131,22 +116,18 @@ export interface AdminStats {
   activeUsers: number
   connections: number
   activeConnections: number
-  ads: number
   visitsToday: number
   visitorsToday: number
   visits: number
-  adClicks: number
-  adClicksToday: number
   orders: number
   ordersToday: number
   ordersPending: number
   ordersPaid: number
   revenue: number
   revenueToday: number
-  series: { date: string; count: number; visits: number; visitors: number; clicks: number }[]
+  series: { date: string; count: number; visits: number; visitors: number }[]
   connectionTypes: { type: string; count: number }[]
   topPaths: { path: string; count: number }[]
-  adRank: { id: number; title: string; slot: string; clicks: number; clicksToday: number }[]
   recentUsers: AdminUser[]
 }
 

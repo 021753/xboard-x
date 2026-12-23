@@ -458,52 +458,6 @@ async function ensureSchema() {
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`)
 
-      await pool.query(`CREATE TABLE IF NOT EXISTS xb_ads (
-        id BIGINT PRIMARY KEY AUTO_INCREMENT,
-        title VARCHAR(120) NOT NULL,
-        slot VARCHAR(40) NOT NULL,
-        content VARCHAR(500) NOT NULL,
-        link VARCHAR(180) DEFAULT '',
-        image VARCHAR(500) DEFAULT '',
-        status VARCHAR(16) NOT NULL DEFAULT 'active',
-        start_at DATE DEFAULT NULL,
-        end_at DATE DEFAULT NULL,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`)
-      if (!(await hasColumn('xb_ads', 'image'))) {
-        await pool.query(`ALTER TABLE xb_ads ADD COLUMN image VARCHAR(500) DEFAULT ''`)
-      }
-      try {
-        await pool.query(`ALTER TABLE xb_ads MODIFY COLUMN link VARCHAR(500) DEFAULT '' COMMENT '广告跳转链接'`)
-      } catch {
-        /* ignore if already widened */
-      }
-      const [[adCount]] = await pool.query<mysql.RowDataPacket[]>(`SELECT COUNT(*) AS n FROM xb_ads`)
-      if (!Number(adCount.n)) {
-        await pool.query(
-          `INSERT INTO xb_ads (title, slot, content, link, image, status) VALUES
-           (?, ?, ?, ?, ?, 'active'),
-           (?, ?, ?, ?, ?, 'active'),
-           (?, ?, ?, ?, ?, 'active')`,
-          [
-            '境外轻量服务器',
-            '客户端侧栏',
-            '2核4G · 30M带宽 · ¥199/年起',
-            '',
-            'https://img.alicdn.com/imgextra/i4/O1CN01dHfl4eWAWjE3FPXQ_!!2663254950-49-fleamarket.webp',
-            '专业版按年 99',
-            '首页横幅',
-            '数据库、Redis、SSH 与 AI，一个软件就够了。',
-            '/pricing',
-            '',
-            '下载客户端',
-            '下载区',
-            'macOS Apple 芯片已提供安装包。',
-            '/#download',
-            '',
-          ],
-        )
-      }
       await pool.query(`CREATE TABLE IF NOT EXISTS xb_visits (
         id BIGINT PRIMARY KEY AUTO_INCREMENT,
         path VARCHAR(180) NOT NULL,
@@ -530,16 +484,6 @@ async function ensureSchema() {
           /* already exists */
         }
       }
-      await pool.query(`CREATE TABLE IF NOT EXISTS xb_ad_clicks (
-        id BIGINT PRIMARY KEY AUTO_INCREMENT,
-        ad_id BIGINT NOT NULL,
-        slot VARCHAR(40) DEFAULT '',
-        source VARCHAR(40) DEFAULT '',
-        visitor_id VARCHAR(64) DEFAULT '',
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        INDEX idx_ad (ad_id),
-        INDEX idx_created (created_at)
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`)
       await pool.query(`CREATE TABLE IF NOT EXISTS xb_admin_sessions (
         token VARCHAR(64) PRIMARY KEY,
         user_id BIGINT NOT NULL,
@@ -621,23 +565,6 @@ function send(res: Res, status: number, data: unknown, req?: Req) {
   res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
   res.end(JSON.stringify(data))
-}
-
-function mapAd(row: mysql.RowDataPacket) {
-  return {
-    id: Number(row.id),
-    title: String(row.title || ''),
-    slot: String(row.slot || ''),
-    content: String(row.content || ''),
-    link: String(row.link || ''),
-    image: String(row.image || ''),
-    status: asStatus(row.status),
-    startAt: row.start_at ? String(row.start_at).slice(0, 10) : '',
-    endAt: row.end_at ? String(row.end_at).slice(0, 10) : '',
-    createdAt: iso(row.created_at),
-    clicks: Number(row.clicks || 0),
-    clicksToday: Number(row.clicks_today || 0),
-  }
 }
 
 function header(req: Req, name: string) {
@@ -744,14 +671,10 @@ function parseConnKey(raw: string) {
 async function stats() {
   const [[users]] = await pool.query<mysql.RowDataPacket[]>(`SELECT COUNT(*) AS n, SUM(status = 'active') AS active FROM xb_users`)
   const [[connections]] = await pool.query<mysql.RowDataPacket[]>(`SELECT COUNT(*) AS n FROM xb_connections`)
-  const [[ads]] = await pool.query<mysql.RowDataPacket[]>(`SELECT COUNT(*) AS n FROM xb_ads WHERE status = 'active'`)
   const [[visits]] = await pool.query<mysql.RowDataPacket[]>(
     `SELECT COUNT(*) AS n, SUM(created_at >= CURDATE()) AS today,
             COUNT(DISTINCT CASE WHEN created_at >= CURDATE() THEN visitor_id END) AS visitors_today
      FROM xb_visits`,
-  )
-  const [[clicks]] = await pool.query<mysql.RowDataPacket[]>(
-    `SELECT COUNT(*) AS n, SUM(created_at >= CURDATE()) AS today FROM xb_ad_clicks`,
   )
   let orders = { n: 0, paid: 0, pending: 0, today: 0, paid_today: 0, revenue: 0, revenue_today: 0 }
   try {
@@ -772,8 +695,7 @@ async function stats() {
   const [seriesRows] = await pool.query<mysql.RowDataPacket[]>(
     `SELECT DATE_FORMAT(d, '%m-%d') AS date,
             (SELECT COUNT(*) FROM xb_visits v WHERE DATE(v.created_at) = d) AS visits,
-            (SELECT COUNT(DISTINCT visitor_id) FROM xb_visits v WHERE DATE(v.created_at) = d) AS visitors,
-            (SELECT COUNT(*) FROM xb_ad_clicks c WHERE DATE(c.created_at) = d) AS clicks
+            (SELECT COUNT(DISTINCT visitor_id) FROM xb_visits v WHERE DATE(v.created_at) = d) AS visitors
      FROM (
        SELECT DATE(DATE_SUB(CURDATE(), INTERVAL seq DAY)) AS d
        FROM (
@@ -788,16 +710,6 @@ async function stats() {
   )
   const [paths] = await pool.query<mysql.RowDataPacket[]>(
     `SELECT path, COUNT(*) AS count FROM xb_visits GROUP BY path ORDER BY count DESC LIMIT 6`,
-  )
-  const [adRank] = await pool.query<mysql.RowDataPacket[]>(
-    `SELECT a.id, a.title, a.slot,
-            COUNT(c.id) AS clicks,
-            SUM(c.created_at >= CURDATE()) AS clicks_today
-     FROM xb_ads a
-     LEFT JOIN xb_ad_clicks c ON c.ad_id = a.id
-     GROUP BY a.id, a.title, a.slot
-     ORDER BY clicks DESC, a.id DESC
-     LIMIT 8`,
   )
   const [recent] = await pool.query<mysql.RowDataPacket[]>(
     `SELECT id, username, nickname, email, role, status, created_at, last_login_at,
@@ -814,12 +726,9 @@ async function stats() {
     activeUsers: Number(users.active || 0),
     connections: Number(connections.n || 0),
     activeConnections: Number(connections.n || 0),
-    ads: Number(ads.n || 0),
     visitsToday: Number(visits.today || 0),
     visitorsToday: Number(visits.visitors_today || 0),
     visits: Number(visits.n || 0),
-    adClicks: Number(clicks.n || 0),
-    adClicksToday: Number(clicks.today || 0),
     orders: Number(orders.n || 0),
     ordersToday: Number(orders.today || 0),
     ordersPending: Number(orders.pending || 0),
@@ -831,17 +740,9 @@ async function stats() {
       count: Number(row.visits || 0),
       visits: Number(row.visits || 0),
       visitors: Number(row.visitors || 0),
-      clicks: Number(row.clicks || 0),
     })),
     connectionTypes: types.map((row) => ({ type: String(row.type), count: Number(row.count) })),
     topPaths: paths.map((row) => ({ path: String(row.path), count: Number(row.count) })),
-    adRank: adRank.map((row) => ({
-      id: Number(row.id),
-      title: String(row.title || ''),
-      slot: String(row.slot || ''),
-      clicks: Number(row.clicks || 0),
-      clicksToday: Number(row.clicks_today || 0),
-    })),
     recentUsers: recent.map(publicUser),
   }
 }
@@ -1383,74 +1284,6 @@ async function route(req: Req, res: Res, path: string, method: string, query: UR
     return
   }
 
-  if (path === '/api/admin/ads') {
-    if (method === 'GET') {
-      const [rows] = await pool.query<mysql.RowDataPacket[]>(
-        `SELECT a.*,
-                (SELECT COUNT(*) FROM xb_ad_clicks c WHERE c.ad_id = a.id) AS clicks,
-                (SELECT COUNT(*) FROM xb_ad_clicks c WHERE c.ad_id = a.id AND c.created_at >= CURDATE()) AS clicks_today
-         FROM xb_ads a
-         ORDER BY a.id DESC`,
-      )
-      send(res, 200, {
-        ads: rows.map(mapAd),
-      })
-      return
-    }
-    if (method === 'POST') {
-      const body = await readBody(req)
-      const [result] = await pool.query<mysql.ResultSetHeader>(
-        `INSERT INTO xb_ads (title, slot, content, link, image, status, start_at, end_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          text(body.title, '标题'),
-          text(body.slot, '位置', 40),
-          text(body.content, '内容', 300),
-          optionalText(body.link, 500),
-          optionalText(body.image, 500),
-          asStatus(body.status),
-          optionalText(body.startAt, 10) || null,
-          optionalText(body.endAt, 10) || null,
-        ],
-      )
-      send(res, 200, { ad: { id: String(result.insertId), ...body } })
-      return
-    }
-  }
-
-  const adMatch = path.match(/^\/api\/admin\/ads\/([^/]+)$/)
-  if (adMatch) {
-    const adId = Number(decodeURIComponent(adMatch[1]))
-    const [found] = await pool.query<mysql.RowDataPacket[]>(`SELECT id FROM xb_ads WHERE id = ?`, [adId])
-    if (!found.length) {
-      send(res, 404, { message: '广告不存在' })
-      return
-    }
-    if (method === 'PUT') {
-      const body = await readBody(req)
-      await pool.query(
-        `UPDATE xb_ads SET title=?, slot=?, content=?, link=?, image=?, status=?, start_at=?, end_at=? WHERE id=?`,
-        [
-          text(body.title, '标题'),
-          text(body.slot, '位置', 40),
-          text(body.content, '内容', 300),
-          optionalText(body.link, 500),
-          optionalText(body.image, 500),
-          asStatus(body.status),
-          optionalText(body.startAt, 10) || null,
-          optionalText(body.endAt, 10) || null,
-          adId,
-        ],
-      )
-      send(res, 200, { ok: true })
-      return
-    }
-    if (method === 'DELETE') {
-      await pool.query(`DELETE FROM xb_ads WHERE id = ?`, [adId])
-      send(res, 200, { ok: true })
-      return
-    }
-  }
-
   if (method === 'POST' && path === '/api/admin/releases/upload') {
     const filename = safeFileName(decodeURIComponent(header(req, 'x-filename') || 'package.bin'))
     const buf = await readRawBody(req)
@@ -1758,7 +1591,7 @@ export async function handleAdminApi(req: Req, res: Res, registrationMode: 'conf
   const url = new URL(req.url ?? '/', 'http://localhost')
   const path = url.pathname
   const method = (req.method ?? 'GET').toUpperCase()
-  if (method === 'OPTIONS' && (path.startsWith('/api/admin') || path.startsWith('/api/auth') || path.startsWith('/api/cloud') || path.startsWith('/api/plans') || path.startsWith('/api/orders') || path.startsWith('/api/pay') || path.startsWith('/api/ads') || path.startsWith('/api/visits') || path.startsWith('/api/releases'))) {
+  if (method === 'OPTIONS' && (path.startsWith('/api/admin') || path.startsWith('/api/auth') || path.startsWith('/api/cloud') || path.startsWith('/api/plans') || path.startsWith('/api/orders') || path.startsWith('/api/pay') || path.startsWith('/api/visits') || path.startsWith('/api/releases'))) {
     send(res, 204, {}, req)
     return true
   }
@@ -1898,57 +1731,6 @@ export async function handleAdminApi(req: Req, res: Res, registrationMode: 'conf
       await ensureSchema()
       await insertVisit(await readBody(req), 'desktop', extractClientIp(req.headers, req.socket?.remoteAddress))
       send(res, 200, { ok: true })
-    } catch (error) {
-      const message = error instanceof Error ? error.message : '服务器错误'
-      send(res, 500, { message })
-    }
-    return true
-  }
-  if (path === '/api/ads/click' && method === 'POST') {
-    if (!checkRateLimit(`ad-click:${extractClientIp(req.headers)}`, 120, 60 * 1000)) {
-      send(res, 429, { message: '请求过于频繁' }, req)
-      return true
-    }
-    try {
-      await ensureSchema()
-      const body = await readBody(req)
-      const adId = Number(body.adId ?? body.id)
-      if (!Number.isInteger(adId) || adId <= 0) {
-        send(res, 400, { message: '广告无效' })
-        return true
-      }
-      const [found] = await pool.query<mysql.RowDataPacket[]>(`SELECT id, slot FROM xb_ads WHERE id = ?`, [adId])
-      if (!found.length) {
-        send(res, 404, { message: '广告不存在' })
-        return true
-      }
-      await pool.query(
-        `INSERT INTO xb_ad_clicks (ad_id, slot, source, visitor_id) VALUES (?, ?, ?, ?)`,
-        [
-          adId,
-          String(found[0].slot || ''),
-          optionalText(body.source, 40) || 'web',
-          optionalText(body.visitorId, 64) || `v_${randomBytes(6).toString('hex')}`,
-        ],
-      )
-      send(res, 200, { ok: true })
-    } catch (error) {
-      const message = error instanceof Error ? error.message : '服务器错误'
-      send(res, 500, { message })
-    }
-    return true
-  }
-  if (path === '/api/ads') {
-    try {
-      await ensureSchema()
-      const [rows] = await pool.query<mysql.RowDataPacket[]>(
-        `SELECT * FROM xb_ads
-         WHERE status = 'active'
-           AND (start_at IS NULL OR start_at <= CURDATE())
-           AND (end_at IS NULL OR end_at >= CURDATE())
-         ORDER BY id DESC`,
-      )
-      send(res, 200, { ads: rows.map(mapAd) })
     } catch (error) {
       const message = error instanceof Error ? error.message : '服务器错误'
       send(res, 500, { message })

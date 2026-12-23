@@ -2,7 +2,7 @@ import type { Pool, RowDataPacket, ResultSetHeader } from 'mysql2/promise'
 
 const defaults = {
   github: '', gitee: '',
-  groups: [{ type: 'wechat', name: 'Xboard 微信交流群', nameEn: 'Xboard WeChat', number: '', qr: '/wechat-group.jpg', link: '', enabled: true }],
+  groups: [],
 }
 export async function ensureCommunity(pool: Pool) {
   await pool.query(`CREATE TABLE IF NOT EXISTS xb_community (
@@ -43,7 +43,7 @@ export function validateCommunity(body: Record<string, unknown>) {
     const number = field(g.number, 16)
     const invite = link(g.link)
     const qr = field(g.qr, 720000)
-    if (qr && qr !== '/wechat-group.jpg' && !/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(qr)) link(qr)
+    if (qr && !/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/]+=*$/.test(qr)) link(qr)
     if (number && !/^\d{5,16}$/.test(number)) invalid('QQ群号应为 5 至 16 位数字')
     if (!name || !(qr || invite || (g.type === 'qq' && number))) invalid('请填写群名及至少一种加群方式')
     return { type: g.type, name, nameEn: field(g.nameEn), enabled: g.enabled, number: g.type === 'qq' ? number : '', link: invite, qr }

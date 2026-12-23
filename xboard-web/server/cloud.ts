@@ -971,47 +971,6 @@ export async function routeCloud(
     return true
   }
 
-  if (method === 'GET' && path === '/api/cloud/ads') {
-    const [rows] = await pool.query<mysql.RowDataPacket[]>(
-      `SELECT id, title, slot, content, link, image FROM xb_ads WHERE TRIM(status) = 'active' ORDER BY id DESC`,
-    )
-    send(
-      res,
-      200,
-      rows
-        .map((r) => ({
-          id: Number(r.id),
-          title: String(r.title || ''),
-          slot: String(r.slot || ''),
-          content: String(r.content || ''),
-          link: String(r.link || ''),
-          image: String(r.image || ''),
-        }))
-        .filter((ad) => ad.image.trim().length > 0),
-    )
-    return true
-  }
-
-  if (method === 'POST' && path === '/api/cloud/ads/click') {
-    const body = await readBody(req)
-    const adId = Number(body.ad_id ?? body.adId)
-    if (!Number.isInteger(adId) || adId <= 0) {
-      send(res, 400, { message: '广告无效' })
-      return true
-    }
-    const [found] = await pool.query<mysql.RowDataPacket[]>(`SELECT slot FROM xb_ads WHERE id = ? LIMIT 1`, [adId])
-    if (!found.length) {
-      send(res, 404, { message: '广告不存在' })
-      return true
-    }
-    await pool.query(
-      `INSERT INTO xb_ad_clicks (ad_id, slot, source, visitor_id) VALUES (?, ?, ?, ?)`,
-      [adId, String(found[0].slot || ''), String(body.source || 'client').slice(0, 40), randomUUID()],
-    )
-    send(res, 200, { ok: true })
-    return true
-  }
-
   if (method === 'GET' && path === '/api/cloud/releases/latest') {
     const platform = String(query.get('platform') || '').trim()
     const channel = String(query.get('channel') || '').trim()

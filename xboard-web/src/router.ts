@@ -11,7 +11,6 @@ const router = createRouter({
   },
   routes: [
     { path: '/', name: 'home', component: HomePage },
-    { path: '/:section(community|sponsors)', name: 'community', component: () => import('./pages/CommunityPage.vue') },
     { path: '/contributors', name: 'contributors', component: () => import('./pages/ContributorsPage.vue') },
     { path: '/feedback', name: 'feedback', component: () => import('./pages/FeedbackPage.vue') },
     { path: '/pricing', name: 'pricing', component: () => import('./pages/PricingPage.vue') },
@@ -29,8 +28,6 @@ const router = createRouter({
         { path: 'plans', name: 'admin-plans', component: () => import('./pages/admin/PlansPage.vue') },
         { path: 'orders', name: 'admin-orders', component: () => import('./pages/admin/OrdersPage.vue') },
         { path: 'feedback', name: 'admin-feedback', component: () => import('./pages/admin/FeedbackPage.vue') },
-        { path: 'ads', name: 'admin-ads', component: () => import('./pages/admin/AdsPage.vue') },
-        { path: 'community', name: 'admin-community', component: () => import('./pages/admin/CommunitySettings.vue') },
         { path: 'visits', name: 'admin-visits', component: () => import('./pages/admin/VisitsPage.vue') },
         { path: 'downloads', name: 'admin-downloads', component: () => import('./pages/admin/DownloadsPage.vue') },
         { path: 'releases', name: 'admin-releases', component: () => import('./pages/admin/ReleasesPage.vue') },
