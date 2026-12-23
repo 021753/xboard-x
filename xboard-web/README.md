@@ -1,8 +1,8 @@
 # xboard-web 部署说明
 
-官网、文档、定价页和管理后台（用户、连接、广告、访问统计、安装包发布）。独立 Vite + Node 项目，和桌面端共用同一套 MySQL。
+官网、文档、定价页和管理后台（用户、连接、访问统计、安装包发布）。独立 Vite + Node 项目，和桌面端共用同一套 MySQL。
 
-桌面端可以离线使用。登录、连接同步和广告等功能通过 API 访问本服务。桌面端开发环境默认连接 `http://localhost:5174`，发布版默认连接 `https://xboard.com.cn`。自建服务请在启动或构建桌面端前设置 `XB_API_BASE`。
+桌面端可以离线使用。登录、连接同步等功能通过 API 访问本服务。桌面端开发环境默认连接 `http://localhost:5174`，发布版默认连接 `XB_API_BASE` 指定的地址。自建服务请在启动或构建桌面端前设置 `XB_API_BASE`。
 
 ---
 
@@ -52,7 +52,7 @@
 | `XB_DB_USER` | 无 | 数据库用户，必填 |
 | `XB_DB_PASS` | | 数据库密码，生产必须显式设置 |
 | `XB_DB_NAME` | `xboard` | 库名 |
-| `XB_IMG_KEY` | | 星云图服务端密钥，用于广告图和反馈截图。未设置时仍可提交文字反馈 |
+| `XB_IMG_KEY` | | 图床服务端密钥，用于反馈截图。未设置时仍可提交文字反馈 |
 
 ---
 
@@ -219,7 +219,7 @@ SPA 路由（`/pricing`、`/admin` 等）由 Node 回退到 `index.html`，Nginx
 | `dist/` | 否 | 每次 `npm run build` 生成 |
 | `server.mjs` | 否（根 `.gitignore` 已忽略） | 每次 build 生成 |
 | `data/releases/` | 否 | 后台上传的安装包，**更新代码时不要删** |
-| MySQL | 远程 | 用户、广告、访问、发版元数据 |
+| MySQL | 远程 | 用户、访问、发版元数据 |
 
 更新站点建议流程：
 
@@ -271,14 +271,12 @@ sudo systemctl restart xboard-web
 
 管理员登录后打开 `/admin/community`，填写 GitHub 和码云的 HTTPS 仓库地址，例如 `https://github.com/组织名/仓库名`。官网通过 GitHub 公开接口加载 Star 数和贡献者，接口不可用时仍能打开仓库。
 
-在同一页添加 QQ 群或微信群，可填写中英文群名、QQ 群号、HTTPS 邀请链接或二维码。上传的 PNG、JPEG、WebP 图片每张最多 512 KB，随配置存入 MySQL 的 `xb_community` 表。调整顺序或隐藏群后保存，刷新官网 `/community` 即可查看。首次初始化使用现有的 `/wechat-group.jpg`，微信群二维码过期后请及时更换。
-
 ## 贡献者证书与反馈
 
 官网 `/contributors` 从社区设置读取 GitHub 仓库。公开统计和名单无需登录。要启用证书，请在 GitHub 创建 OAuth App，在服务端环境或 xboard-web/.env.production 配置以下变量，并重启服务。不要把密钥写入前端变量或提交到仓库。
 
 - `XB_GITHUB_CLIENT_ID` 和 `XB_GITHUB_CLIENT_SECRET` 对应 OAuth App 的客户端 ID 和密钥。
-- `XB_GITHUB_CALLBACK` 默认为 `https://xboard.com.cn/api/contributors/callback`，必须与 OAuth App 回调地址一致。本地调试可用 `http://localhost:5174/api/contributors/callback`。
+- `XB_GITHUB_CALLBACK` 默认为 `XB_PUBLIC_URL` 拼接的 `/api/contributors/callback`，必须与 OAuth App 回调地址一致。本地调试可用 `http://localhost:5174/api/contributors/callback`。
 
 验证成功且 GitHub 能查到本人的提交或已合并 PR 时，可在 15 分钟内打印证书或保存 PDF。提交数取自 GitHub 默认分支。GitHub API 限流时部分统计可能暂不可用。
 

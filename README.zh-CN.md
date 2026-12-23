@@ -2,21 +2,13 @@
 
 **面向 Windows 与 macOS 的桌面工作台，集数据库开发、服务器运维与 API 调试于一体。**
 
-[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE) [![License: MIT + NO CLAUDE](https://img.shields.io/badge/NO%20CLAUDE-excluded-red.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](https://xboard.com.cn/changelog) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://xboard.com.cn/#download) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE) [![License: MIT + NO CLAUDE](https://img.shields.io/badge/NO%20CLAUDE-excluded-red.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](#) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](#) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
 
 [English](./README.md) | **简体中文**
 
 当前版本：`2.3.2`
 
-[官网](https://xboard.com.cn/) · [项目预览](#项目预览) · [下载 Xboard](https://xboard.com.cn/#download) · [用户文档](https://xboard.com.cn/docs) · [更新日志](https://xboard.com.cn/changelog) · [从源码构建](#从源码构建) · [许可证](#许可证)
-
-### 特别赞助商
-
-| [![火星云服务器](./docs/images/sponsors/mars-cloud-preview.jpg)](https://mars-cloud.cn/)<br>[火星云服务器](https://mars-cloud.cn/) | [![码到成功](./docs/images/sponsors/sms-preview.jpg)](https://sms.mars-coder.cn/)<br>[码到成功](https://sms.mars-coder.cn/) | [![AI 小铺](./docs/images/sponsors/ai-shop-preview.jpg)](https://aishopx.cn)<br>[AI 小铺](https://aishopx.cn) |
-| :---: | :---: | :---: |
-| 云服务器与应用部署 | 手机验证码与邮箱服务 | Codex、GPT、Cursor 等 AI 工具 |
-
-感谢以上赞助商及[其他合作伙伴](#合作伙伴与友情链接)对 Xboard 的支持。
+[项目预览](#项目预览) · [从源码构建](#从源码构建) · [许可证](#许可证)
 
 ---
 
@@ -101,7 +93,7 @@ Tauri 会在 `http://localhost:1420` 启动 Vite 并打开桌面窗口。请使�
 | 命令 | 用途 |
 | --- | --- |
 | `npm run tauri dev` | 连接本地 API（`http://localhost:5174`）运行桌面应用。 |
-| `npm run tauri pro` | 连接线上 API（`https://xboard.com.cn`）运行开发构建。操作可能影响线上数据。 |
+| `npm run tauri pro` | 连接线上 API（由 `scripts/tauri-runner.mjs` 的 `REMOTE_API_BASE` 配置）运行开发构建。操作可能影响线上数据。 |
 | `npm run typecheck` | 检查 Vue 组件和 TypeScript。 |
 | `npm run build` | 将桌面前端构建到 `dist/`。 |
 | `node build.mjs --dry-run` | 预览打包命令，不修改文件，也不执行编译。 |
@@ -239,8 +231,6 @@ node build.mjs 2.4.0 --arch all --notarize
 
 ## 版本说明
 
-近期版本请查看[更新日志](https://xboard.com.cn/changelog)，旧版安装包请查看[历史下载](https://xboard.com.cn/releases)。
-
 <details>
 <summary>2.0.0 版本 · 2026 年 11 月 30 日</summary>
 
@@ -251,20 +241,6 @@ node build.mjs 2.4.0 --arch all --notarize
 - 修复退出登录后历史记录未刷新、表格编辑中的 SQL 标识符转义，以及 Tauri 内容安全策略下的生产环境样式问题。
 
 </details>
-
-## 合作伙伴与友情链接
-
-| 图片 | 项目 | 服务与资源 |
-| :---: | --- | --- |
-| [![Mars 专属 AI 小店](./docs/images/sponsors/mars-ai-preview.jpg)](https://wzyp.cn/shop/mars666) | [Mars 专属 AI 小店](https://wzyp.cn/shop/mars666) | Codex、GPT 和 Cursor 购买入口 |
-| [![火星知识星球](./docs/images/sponsors/planet-preview.jpg)](https://planet.mars-coder.cn/) | [火星知识星球](https://planet.mars-coder.cn/) | 会员技术分享与 AI 资源 |
-| [![淘淘小铺](./docs/images/sponsors/taotao-preview.jpg)](https://taotaoshop.cn/) | [淘淘小铺](https://taotaoshop.cn/) | AI 服务与数字商品交易 |
-| [![PGHub 技术论坛](./docs/images/sponsors/pghub-preview.jpg)](https://pghub.cc) | [PGHub 技术论坛](https://pghub.cc) | 开发者技术交流社区 |
-| [![xtunnel](./docs/images/sponsors/xtunnel-preview.jpg)](https://xtunnel.pghub.site/) | [xtunnel](https://xtunnel.pghub.site/) | 内网穿透与本地服务访问 |
-| [![闲鱼超级管家](./docs/images/sponsors/goofish-preview.jpg)](https://goofish.plus/) | [闲鱼超级管家](https://goofish.plus/) | 闲鱼店铺自动发货与 AI 回复 |
-| [![星云图免费图床](./docs/images/sponsors/starimg-preview.jpg)](https://www.starimg.vip/) | [星云图免费图床](https://www.starimg.vip/) | 批量上传图片、生成外链与 CDN 加速 |
-| [![MarsAdmin](./docs/images/sponsors/marsadmin-preview.jpg)](https://marsadmin.cn/) | [MarsAdmin](https://marsadmin.cn/) | 企业级后台管理框架 · [使用文档](https://marsadmin.cn/docs) |
-| [![爬虫工具库](./docs/images/spider-tools.svg)](https://spidertools.cn/#/curl2Request) | [爬虫工具库](https://spidertools.cn/#/curl2Request) | cURL 请求转换与数据采集工具 |
 
 ## 许可证
 

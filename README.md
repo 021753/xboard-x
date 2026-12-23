@@ -2,21 +2,13 @@
 
 **A desktop workspace for database development, server operations, and API testing on Windows and macOS.**
 
-[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE) [![License: MIT + NO CLAUDE](https://img.shields.io/badge/NO%20CLAUDE-excluded-red.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](https://xboard.com.cn/changelog) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](https://xboard.com.cn/#download) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue.svg)](LICENSE) [![License: MIT + NO CLAUDE](https://img.shields.io/badge/NO%20CLAUDE-excluded-red.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-2.3.2-informational.svg)](#) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-lightgrey.svg)](#) [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB.svg?logo=tauri&logoColor=white)](https://v2.tauri.app/) [![Vue](https://img.shields.io/badge/Vue-3-4FC08D.svg?logo=vue.js&logoColor=white)](https://vuejs.org/)
 
 **English** | [简体中文](./README.zh-CN.md)
 
 Current version: `2.3.2`
 
-[Website](https://xboard.com.cn/) · [Preview](#preview) · [Download Xboard](https://xboard.com.cn/#download) · [User guide](https://xboard.com.cn/docs) · [Release history](https://xboard.com.cn/changelog) · [Build from source](#build-from-source) · [License](#license)
-
-### Featured sponsors
-
-| [![Mars Cloud](./docs/images/sponsors/mars-cloud-preview.jpg)](https://mars-cloud.cn/)<br>[Mars Cloud](https://mars-cloud.cn/) | [![MaDao Chenggong](./docs/images/sponsors/sms-preview.jpg)](https://sms.mars-coder.cn/)<br>[MaDao Chenggong](https://sms.mars-coder.cn/) | [![AI Shop](./docs/images/sponsors/ai-shop-preview.jpg)](https://aishopx.cn)<br>[AI Shop](https://aishopx.cn) |
-| :---: | :---: | :---: |
-| Cloud servers and application deployment | SMS and email verification services | AI tools such as Codex, GPT, and Cursor |
-
-We thank these sponsors and our [other partners](#partners-and-links) for supporting Xboard.
+[Preview](#preview) · [Build from source](#build-from-source) · [License](#license)
 
 ---
 
@@ -101,7 +93,7 @@ Tauri starts Vite on `http://localhost:1420` and opens the desktop window. Use t
 | Command | Purpose |
 | --- | --- |
 | `npm run tauri dev` | Run the desktop app against the local API at `http://localhost:5174`. |
-| `npm run tauri pro` | Run the development build against the live API at `https://xboard.com.cn`. Changes can affect live data. |
+| `npm run tauri pro` | Run the development build against the live API configured in `scripts/tauri-runner.mjs` (`REMOTE_API_BASE`). Changes can affect live data. |
 | `npm run typecheck` | Check Vue components and TypeScript. |
 | `npm run build` | Build the desktop frontend into `dist/`. |
 | `node build.mjs --dry-run` | Preview the packaging commands without changing files or compiling. |
@@ -239,8 +231,6 @@ After a successful deployment script, Xboard makes up to five health checks. An 
 
 ## Release notes
 
-See the [changelog](https://xboard.com.cn/changelog) for recent releases and [previous downloads](https://xboard.com.cn/releases) for older installers.
-
 <details>
 <summary>Version 2.0.0 · November 30, 2026</summary>
 
@@ -251,20 +241,6 @@ See the [changelog](https://xboard.com.cn/changelog) for recent releases and [pr
 - Fixed stale history after sign-out, SQL identifier escaping in grid edits, and production styling issues under Tauri's content security policy.
 
 </details>
-
-## Partners and links
-
-| Image | Project | Services and resources |
-| :---: | --- | --- |
-| [![Mars AI shop](./docs/images/sponsors/mars-ai-preview.jpg)](https://wzyp.cn/shop/mars666) | [Mars AI shop](https://wzyp.cn/shop/mars666) | Purchase channels for Codex, GPT, and Cursor |
-| [![Mars Knowledge Planet](./docs/images/sponsors/planet-preview.jpg)](https://planet.mars-coder.cn/) | [Mars Knowledge Planet](https://planet.mars-coder.cn/) | Member technical sharing and AI resources |
-| [![Taotao Shop](./docs/images/sponsors/taotao-preview.jpg)](https://taotaoshop.cn/) | [Taotao Shop](https://taotaoshop.cn/) | AI services and digital goods |
-| [![PGHub Forum](./docs/images/sponsors/pghub-preview.jpg)](https://pghub.cc) | [PGHub Forum](https://pghub.cc) | Developer community |
-| [![xtunnel](./docs/images/sponsors/xtunnel-preview.jpg)](https://xtunnel.pghub.site/) | [xtunnel](https://xtunnel.pghub.site/) | Intranet penetration and local service access |
-| [![Goofish Butler](./docs/images/sponsors/goofish-preview.jpg)](https://goofish.plus/) | [Goofish Butler](https://goofish.plus/) | Automatic delivery and AI replies for Goofish shops |
-| [![Starimg](./docs/images/sponsors/starimg-preview.jpg)](https://www.starimg.vip/) | [Starimg](https://www.starimg.vip/) | Batch image upload, external links, and CDN acceleration |
-| [![MarsAdmin](./docs/images/sponsors/marsadmin-preview.jpg)](https://marsadmin.cn/) | [MarsAdmin](https://marsadmin.cn/) | Enterprise admin framework · [Documentation](https://marsadmin.cn/docs) |
-| [![Spider Tools](./docs/images/spider-tools.svg)](https://spidertools.cn/#/curl2Request) | [Spider Tools](https://spidertools.cn/#/curl2Request) | cURL request conversion and data collection tools |
 
 ## License
 
