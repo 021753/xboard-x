@@ -610,12 +610,12 @@ mod tests {
             "github.com/huaotem-bot/demo"
         );
         assert_eq!(
-            repo_key("git@gitee.com:ghostmice/mars-deploy.git"),
-            "gitee.com/ghostmice/mars-deploy"
+            repo_key("git@gitee.com:user/repo.git"),
+            "gitee.com/user/repo"
         );
         assert_eq!(
-            repo_key("https://gitee.com/ghostmice/mars-deploy"),
-            repo_key("https://gitee.com/ghostmice/mars-deploy.git")
+            repo_key("https://gitee.com/user/repo"),
+            repo_key("https://gitee.com/user/repo.git")
         );
     }
 }

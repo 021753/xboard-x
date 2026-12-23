@@ -142,7 +142,7 @@ export const useAppUpdateStore = defineStore('appUpdate', () => {
   }
 
   async function openDownloadPage() {
-    const url = latest.value?.download_url || 'https://xboard.com.cn'
+    const url = latest.value?.download_url || 'https://example.com'
     try {
       await open(url)
     } catch {

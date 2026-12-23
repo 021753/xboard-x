@@ -4,7 +4,7 @@ import type { Req, Res } from './admin'
 export async function contributorAuth(req: Req, res: Res, url: URL, github: string) {
   const id = process.env.XB_GITHUB_CLIENT_ID
   const secret = process.env.XB_GITHUB_CLIENT_SECRET
-  const callback = process.env.XB_GITHUB_CALLBACK || 'https://xboard.com.cn/api/contributors/callback'
+  const callback = process.env.XB_GITHUB_CALLBACK || 'https://your-server.example/api/contributors/callback'
   const enabled = Boolean(github && id && secret)
   res.setHeader('Cache-Control','private, no-store')
   res.setHeader('Referrer-Policy','no-referrer')

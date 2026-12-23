@@ -4,7 +4,7 @@ import { safeEqualStr } from './security'
 const PAY_API = (process.env.PAY_API || '').replace(/\/$/, '')
 const PAY_PID = String(process.env.PAY_PID || '').trim()
 const PAY_KEY = String(process.env.PAY_KEY || '').trim()
-const PUBLIC_URL = (process.env.XB_PUBLIC_URL || 'https://xboard.com.cn').replace(/\/$/, '')
+const PUBLIC_URL = (process.env.XB_PUBLIC_URL || 'https://your-server.example').replace(/\/$/, '')
 
 function ensurePayConfigured() {
   if (!PAY_API || !PAY_PID || !PAY_KEY) {

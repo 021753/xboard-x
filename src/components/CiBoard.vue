@@ -178,7 +178,7 @@ function saveForm() {
   }
   const remotePath = form.value.remotePath.trim().replace(/\/+$/, '') || `/www/wwwroot/${name}`
   if (remotePath === '/www' || remotePath === '/www/wwwroot') {
-    message.warning('请选到 /www/wwwroot 下面的具体目录，例如 /www/wwwroot/mars-cloud.cn/admin')
+    message.warning('请选到 /www/wwwroot 下面的具体目录，例如 /www/wwwroot/example.com/app')
     return
   }
   const patch = {
@@ -350,7 +350,7 @@ onMounted(async () => {
           </div>
         </div>
         <label>Git 地址</label>
-        <NInput v-model:value="form.gitUrl" placeholder="https://gitee.com/ghostmice/mars-deploy.git" />
+        <NInput v-model:value="form.gitUrl" placeholder="https://gitee.com/user/repo.git" />
         <div class="grid">
           <div>
             <label>分支</label>
@@ -377,12 +377,12 @@ onMounted(async () => {
             tag
             :options="dirOptions"
             :loading="loadingDirs"
-            placeholder="选择 /www/wwwroot 下的目录，例如 /www/wwwroot/mars-cloud.cn/admin"
+            placeholder="选择 /www/wwwroot 下的目录，例如 /www/wwwroot/example.com/app"
             @update:value="onPickDir"
           />
           <NButton size="small" :loading="loadingDirs" @click="loadDirs">读取目录</NButton>
         </div>
-        <p class="hint">{{ props.bt ? '这台机器检测到宝塔。' : '' }}网站文件在 /www/wwwroot 下面，选到具体文件夹。静态页面会直接铺进这个目录，例如 index.html 就在 /www/wwwroot/mars-cloud.cn/admin，并改成 www 用户。</p>
+        <p class="hint">{{ props.bt ? '这台机器检测到宝塔。' : '' }}网站文件在 /www/wwwroot 下面，选到具体文件夹。静态页面会直接铺进这个目录，例如 index.html 就在 /www/wwwroot/example.com/app，并改成 www 用户。</p>
         <label>端口</label>
         <NInput v-model:value="form.port" placeholder="静态站点可留空，Java 填 8080" />
         <label>部署后在服务器执行</label>

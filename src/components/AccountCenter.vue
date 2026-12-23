@@ -528,7 +528,7 @@ async function createPayOrder() {
 }
 
 async function openPayUrl() {
-  const url = payOrder.value?.payurl || 'https://xboard.com.cn/pricing'
+  const url = payOrder.value?.payurl || '/pricing'
   try {
     await open(url)
   } catch (e) {

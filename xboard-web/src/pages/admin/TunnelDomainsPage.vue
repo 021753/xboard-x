@@ -286,7 +286,7 @@ onMounted(() => {
           <a-input v-model:value="form.name" placeholder="例如：默认高速节点（留空则显示域名）" />
         </a-form-item>
         <a-form-item label="根域名" required>
-          <a-input v-model:value="form.domain" placeholder="例如：tunnel.xboard.com.cn（不要带 https:// 或 *）" />
+          <a-input v-model:value="form.domain" placeholder="例如：tunnel.example.com（不要带 https:// 或 *）" />
         </a-form-item>
         <a-form-item label="Cloudflare Zone ID" required>
           <a-input v-model:value="form.zoneId" placeholder="在 Cloudflare 域名概览页右侧复制 Zone ID" />

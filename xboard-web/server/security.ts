@@ -87,7 +87,7 @@ export function extractClientIp(
   return 'unknown'
 }
 
-const DEFAULT_ORIGINS = ['https://xboard.com.cn', 'https://www.xboard.com.cn']
+const DEFAULT_ORIGINS = ['https://your-server.example', 'https://www.your-server.example']
 
 function configuredOrigins(): string[] {
   const raw = (process.env.XB_CORS_ORIGINS || '').trim()

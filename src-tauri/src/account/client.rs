@@ -6,7 +6,7 @@ use std::time::Duration;
 
 const DEFAULT_API_BASE: &str = match option_env!("XB_API_BASE") {
     Some(v) if !v.is_empty() => v,
-    _ => "https://xboard.com.cn",
+    _ => "https://your-server.example",
 };
 
 static HTTP_CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {

@@ -32,7 +32,7 @@ export interface CloudRes {
 
 const SESSION_DAYS = 30
 const MAX_CODE_ATTEMPTS = 5
-const PUBLIC_URL = (process.env.XB_PUBLIC_URL || 'https://xboard.com.cn').replace(/\/$/, '')
+const PUBLIC_URL = (process.env.XB_PUBLIC_URL || 'https://your-server.example').replace(/\/$/, '')
 
 import { getTunnelPool } from './tunnel_domains'
 
